@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rehanansari63577-ops.github.io/STAR-KING-CRICKET-CLUB/sitemap.xml
