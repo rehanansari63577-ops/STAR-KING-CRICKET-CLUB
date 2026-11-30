@@ -93,7 +93,7 @@ h2{font-size:clamp(29px,4vw,42px);line-height:1.15;margin:9px 0 12px;letter-spac
 .cta-box p{margin:0;color:var(--muted);font-size:13px}
 footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:#8795ac;font-size:12px}
 footer strong{color:var(--gold)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
 .reveal.visible{opacity:1;transform:none}
 @media(max-width:800px){
  .nav-inner{min-height:68px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px 22px;background:#080d18f7;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px}
@@ -279,7 +279,7 @@ footer strong{color:var(--gold)}
 
 <section id="players">
  <div class="wrap">
-  <div class="section-head reveal"><div class="overline">The squad</div><h2>Meet The Players</h2><p>Player names, photos and roles will be added after the 13 December 2026 auction.</p></div>
+  <div class="section-head reveal"><div class="overline">The squad</div><h2>Meet The Players</h2><p>Player names, photos and roles will be added after the HPL Season 4 auction on 20 December 2026.</p></div>
   <div class="player-panel">
    <article class="card player-placeholder reveal"><div class="player-symbol">🏏</div><div><h3>Squad Announcement</h3><p>Official player list coming soon.</p></div></article>
    <article class="card player-placeholder reveal"><div class="player-symbol">⭐</div><div><h3>Player Profiles</h3><p>Player photos and roles coming soon.</p></div></article>
@@ -318,21 +318,6 @@ menuBtn.addEventListener('click',()=>{
 navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
  navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';
 }));
-
-// HPL Season 4 player auction: 20 December 2026 (date only; no time announced).
-const target=new Date(2026,11,20,0,0,0).getTime();
-function updateCountdown(){
- const diff=target-Date.now();
- const note=document.getElementById('countdownNote');
- if(diff<=0){
-  ['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');
-  note.textContent='The scheduled auction date has arrived. Check Challenge Club Hurlung for event details.';
-  return;
- }
- const units={days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)};
- Object.entries(units).forEach(([id,value])=>document.getElementById(id).textContent=String(value).padStart(2,'0'));
-}
-updateCountdown();setInterval(updateCountdown,1000);
 
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});
