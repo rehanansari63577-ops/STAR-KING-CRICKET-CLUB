@@ -1,0 +1,15 @@
+{
+  "match": "Match not started",
+  "status": "Waiting for toss",
+  "teamA": "Star King",
+  "teamB": "Opponent",
+  "scoreA": "0/0",
+  "oversA": "0.0 overs",
+  "scoreB": "—",
+  "oversB": "Yet to bat",
+  "result": "Match will appear here when started",
+  "batters": [],
+  "bowlers": [],
+  "thisOver": [],
+  "updatedAt": "Not started"
+}
