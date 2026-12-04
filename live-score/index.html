@@ -1,126 +1,19 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08111f">
-<title>STAR KING LIVE SCORE</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b17"><title>Star King Live Score</title>
 <style>
-:root{color-scheme:dark;--bg:#08111f;--panel:#12223a;--gold:#f6c85f;--muted:#a8b7ce;--line:#ffffff20}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#1a3a61 0,transparent 42%),var(--bg);color:#f7f9ff;font:16px Arial,sans-serif}
-header{padding:22px 16px;text-align:center;border-bottom:1px solid var(--line)}.brand{font-size:12px;letter-spacing:4px;color:var(--gold);font-weight:800}.title{font-size:clamp(27px,6vw,42px);font-weight:900;margin:8px 0}.sub{color:var(--muted);font-size:13px}
-main{width:min(900px,calc(100% - 24px));margin:22px auto 50px}.panel{background:linear-gradient(145deg,#142944,#101b2c);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 16px 40px #0004}
-.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#e3aa37}.dot.live{background:#3ddd91;box-shadow:0 0 10px #3ddd91}
-.match{text-align:center}.teams{font-size:14px;color:var(--muted);letter-spacing:1px}.score{font-size:clamp(48px,12vw,78px);font-weight:900;line-height:1.1;margin:14px 0 3px}.overs{color:var(--gold);font-weight:700}.summary{margin:15px auto 0;color:var(--muted);max-width:650px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{background:#09152688;border:1px solid var(--line);padding:14px;border-radius:13px}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.stat b{display:block;font-size:19px;margin-top:5px}
-h2{font-size:17px;margin:0 0 14px;color:var(--gold)}.innings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.innings>div{padding:14px;background:#09152688;border-radius:12px;border:1px solid var(--line)}
-.table{width:100%;border-collapse:collapse;font-size:14px}.table th,.table td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;text-transform:uppercase}
-.note{color:var(--muted);font-size:12px;line-height:1.5}.hidden{display:none!important}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#081526;color:white;margin:5px 0 12px}label{font-size:12px;color:var(--muted)}
-button{border:0;border-radius:10px;padding:12px 15px;font-weight:800;background:var(--gold);color:#111827;cursor:pointer;margin:4px}button.secondary{background:#263b59;color:white;border:1px solid var(--line)}button.run{background:#25b879;color:#061a12}button.wicket{background:#d64b5b;color:white}
-.actions{display:flex;flex-wrap:wrap;gap:4px}.actions button{flex:1;min-width:60px}.feedback{font-size:12px;color:var(--gold);min-height:18px}
-@media(max-width:560px){.panel{padding:15px}.innings{grid-template-columns:1fr}.table{font-size:12px}.table th,.table td{padding:8px 3px}}
-</style>
-</head>
-<body>
-<header><div class="brand">STAR KING CRICKET CLUB HURLUNG</div><div class="title">🏏 LIVE SCORE</div><div class="sub">Live match centre • Updates appear automatically</div></header>
-<main>
- <section class="panel match">
-  <div class="status"><span id="liveDot" class="dot"></span><span id="connection">Connecting to live score…</span></div>
-  <div class="teams" id="teams" style="margin-top:18px">STAR KING vs OPPONENT</div>
-  <div class="score" id="score">0/0</div>
-  <div class="overs" id="overs">0.0 Overs</div>
-  <p class="summary" id="summary">Waiting for match to begin.</p>
- </section>
- <section class="panel">
-  <h2>MATCH DETAILS</h2>
-  <div class="grid">
-   <div class="stat"><small>Batting</small><b id="batting">—</b></div>
-   <div class="stat"><small>Bowling</small><b id="bowling">—</b></div>
-   <div class="stat"><small>Striker</small><b id="striker">—</b></div>
-   <div class="stat"><small>Non-striker</small><b id="nonStriker">—</b></div>
-   <div class="stat"><small>Current bowler</small><b id="bowler">—</b></div>
-   <div class="stat"><small>Target</small><b id="target">—</b></div>
-  </div>
- </section>
- <section class="panel"><h2>INNINGS</h2><div class="innings"><div><div class="note">1ST INNINGS</div><b id="firstInnings">—</b></div><div><div class="note">2ND INNINGS</div><b id="secondInnings">—</b></div></div></section>
- <section class="panel"><h2>RECENT BALLS</h2><div id="recent" class="actions"><span class="note">No balls recorded yet.</span></div></section>
- <section class="panel"><h2>LIVE SCORECARD</h2><div style="overflow:auto"><table class="table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4</th><th>6</th><th>SR</th></tr></thead><tbody id="batTable"><tr><td colspan="6" class="note">Scorecard will appear when the match starts.</td></tr></tbody></table></div></section>
- <section class="panel" id="setup">
-  <h2>ONE-TIME CONNECTION SETUP</h2>
-  <p class="note">Connect this page to your existing Firebase project. The audience page is read-only. Keep your Firebase password private; enter it only in the secure sign-in box below.</p>
-  <label>Firebase Web API Key</label><input id="apiKey" placeholder="Paste apiKey from Firebase web app config">
-  <label>Firebase Auth Domain</label><input id="authDomain" placeholder="star-king-live-score.firebaseapp.com">
-  <label>Firebase App ID</label><input id="appId" value="1:693168560329:web:0fd45763c2165c2e115518">
-  <button id="connectBtn">Connect Firebase</button><div class="feedback" id="setupMsg"></div>
- </section>
- <section class="panel" id="admin">
-  <h2>SCORER LOGIN</h2><p class="note">Only the scorer should use this section. Viewers do not need to sign in.</p>
-  <div id="loginBox"><label>Firebase account email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Sign in</button></div>
-  <div id="scoreControls" class="hidden">
-   <p class="note">Signed in. Enter match/team details, then use the ball buttons. Changes publish to viewers instantly.</p>
-   <label>Opponent</label><input id="opponent" value="OPPONENT">
-   <label>Batting team</label><input id="batTeam" value="STAR KING">
-   <div class="grid"><div><label>Striker</label><input id="strikerName" placeholder="Batter name"></div><div><label>Non-striker</label><input id="nonStrikerName" placeholder="Batter name"></div></div>
-   <label>Bowler</label><input id="bowlerName" placeholder="Bowler name">
-   <label>Match status / note</label><input id="matchNote" placeholder="1st innings • Star King batting">
-   <button id="saveDetails">Save match details</button>
-   <h2 style="margin-top:20px">RECORD NEXT BALL</h2>
-   <div class="actions"><button data-runs="0" class="secondary">0</button><button data-runs="1">1</button><button data-runs="2">2</button><button data-runs="3">3</button><button data-runs="4">4</button><button data-runs="6">6</button><button id="wide" class="secondary">Wide</button><button id="noBall" class="secondary">No ball</button><button id="wicket" class="wicket">WICKET</button></div>
-   <div class="feedback" id="adminMsg"></div>
-   <button id="undo" class="secondary">Undo last ball</button><button id="reset" class="secondary">Reset innings</button><button id="logout" class="secondary">Sign out</button>
-  </div>
- </section>
- <p class="note" style="text-align:center">STAR KING LIVE SCORE • Share this page link with viewers. They can watch without refreshing.</p>
-</main>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-const DB_URL="https://star-king-live-score-default-rtdb.asia-southeast1.firebasedatabase.app";
-let app,db,auth,match={},history=[];
-const $=id=>document.getElementById(id);
-const fmtOvers=n=>Math.floor(n/6)+"."+(n%6);
-function render(d={}){
- match=d; $("teams").textContent=(d.battingTeam||"STAR KING")+" vs "+(d.opponent||"OPPONENT");
- $("score").textContent=(d.runs||0)+"/"+(d.wickets||0); $("overs").textContent=fmtOvers(d.balls||0)+" Overs";
- $("summary").textContent=d.note||"Match in progress";
- $("batting").textContent=d.battingTeam||"—"; $("bowling").textContent=d.opponent||"—";
- $("striker").textContent=d.striker||"—"; $("nonStriker").textContent=d.nonStriker||"—"; $("bowler").textContent=d.bowler||"—";
- $("target").textContent=d.target||"—"; $("firstInnings").textContent=d.firstInnings||"Not started"; $("secondInnings").textContent=d.secondInnings||"Not started";
- $("recent").innerHTML=(d.recent||[]).slice(-12).reverse().map(x=>'<span class="status">'+x+'</span>').join("")||'<span class="note">No balls recorded yet.</span>';
- const rows=Object.values(d.batters||{}); $("batTable").innerHTML=rows.length?rows.map(p=>'<tr><td>'+safe(p.name)+'</td><td>'+p.r+'</td><td>'+p.b+'</td><td>'+p.fours+'</td><td>'+p.sixes+'</td><td>'+(p.b?((p.r/p.b)*100).toFixed(1):"0.0")+'</td></tr>').join(""):'<tr><td colspan="6" class="note">Scorecard will appear when the match starts.</td></tr>';
-}
-function safe(s){return String(s||"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function connect(){
- const apiKey=$("apiKey").value.trim(),authDomain=$("authDomain").value.trim(),appId=$("appId").value.trim();
- if(!apiKey||!authDomain||!appId){$("setupMsg").textContent="Please fill all three Firebase config fields.";return;}
- try{app=initializeApp({apiKey,authDomain,databaseURL:DB_URL,projectId:"star-king-live-score",storageBucket:"star-king-live-score.firebasestorage.app",messagingSenderId:"693168560329",appId});
- db=getDatabase(app);auth=getAuth(app);
- onValue(ref(db,"liveMatch"),s=>{render(s.val()||{});$("connection").textContent="LIVE • Auto-updating";$("liveDot").classList.add("live");},e=>{$("connection").textContent="Database access issue";$("setupMsg").textContent=e.message;});
- onAuthStateChanged(auth,u=>{$("loginBox").classList.toggle("hidden",!!u);$("scoreControls").classList.toggle("hidden",!u);});
- $("setupMsg").textContent="Connected. Audience score feed is active."; $("setup").classList.add("hidden");
- }catch(e){$("setupMsg").textContent=e.message;}
-}
-$("connectBtn").onclick=connect;
-$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value);$("adminMsg").textContent="Signed in.";}catch(e){$("adminMsg").textContent="Sign-in failed: "+e.message;}};
-$("logout").onclick=()=>signOut(auth);
-async function publish(){await set(ref(db,"liveMatch"),match);}
-$("saveDetails").onclick=async()=>{match={...match,opponent:$("opponent").value||"OPPONENT",battingTeam:$("batTeam").value||"STAR KING",striker:$("strikerName").value,nonStriker:$("nonStrikerName").value,bowler:$("bowlerName").value,note:$("matchNote").value};await publish();$("adminMsg").textContent="Match details published."};
-async function ball(runs,type="normal"){
- if(!auth?.currentUser){$("adminMsg").textContent="Please sign in first.";return;}
- history.push(JSON.stringify(match));let d={...match,runs:match.runs||0,wickets:match.wickets||0,balls:match.balls||0,recent:[...(match.recent||[])],batters:{...(match.batters||{})}};
- let batter=d.striker||"Batter";let p={name:batter,r:0,b:0,fours:0,sixes:0,...(d.batters?.[batter]||{})};
- if(type==="wicket"){d.wickets++;p.b++;d.recent.push("W");}
- else if(type==="wide"){d.runs++;d.recent.push("Wd");}
- else if(type==="noball"){d.runs++;d.recent.push("Nb");}
- else{d.runs+=runs;p.r+=runs;p.b++;if(runs===4)p.fours++;if(runs===6)p.sixes++;d.balls++;d.recent.push(runs===0?"•":String(runs));}
- d.batters[batter]=p;
- if(type==="normal"&&runs%2===1)[d.striker,d.nonStriker]=[d.nonStriker,d.striker];
- if(d.balls>0&&d.balls%6===0)[d.striker,d.nonStriker]=[d.nonStriker,d.striker];
- match=d;await publish();$("adminMsg").textContent="Ball published to live viewers.";
-}
-document.querySelectorAll("[data-runs]").forEach(b=>b.onclick=()=>ball(Number(b.dataset.runs)));
-$("wide").onclick=()=>ball(0,"wide");$("noBall").onclick=()=>ball(0,"noball");$("wicket").onclick=()=>ball(0,"wicket");
-$("undo").onclick=async()=>{if(history.length){match=JSON.parse(history.pop());await publish();$("adminMsg").textContent="Last ball undone."}};
-$("reset").onclick=async()=>{if(confirm("Reset this innings score?")){history.push(JSON.stringify(match));match={opponent:match.opponent,battingTeam:match.battingTeam,note:"Innings reset",runs:0,wickets:0,balls:0,recent:[],batters:{}};await publish();}};
-</script>
-</body></html>
+:root{color-scheme:dark;--bg:#061611;--line:#245344;--lime:#d8ff62;--muted:#a8c1b6;--white:#f5fff8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#123a2c,var(--bg) 65%);font:16px system-ui,Arial;color:var(--white);min-height:100vh}.wrap{width:min(900px,calc(100% - 28px));margin:auto;padding:26px 0 50px}.head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-weight:900;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}.live{color:var(--lime);font-size:12px;font-weight:900;letter-spacing:2px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5454;margin-right:7px}.card{margin-top:22px;background:linear-gradient(145deg,#103328,#0a211b);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 50px #0004}.eyebrow,.subhead{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:2px}.match{font-size:clamp(22px,5vw,34px);font-weight:900;margin:8px 0 20px}.scoreline{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-top:1px solid #ffffff12;padding:17px 0}.team{font-weight:800;font-size:19px}.score{font-size:clamp(27px,6vw,42px);font-weight:950;font-variant-numeric:tabular-nums}.overs{color:var(--muted);font-size:13px}.status{margin-top:10px;color:var(--lime);font-weight:700}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.subhead{margin-bottom:12px}.player{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff12;gap:12px}.muted,.empty{color:var(--muted)}.recent{display:flex;gap:8px;flex-wrap:wrap}.ball{min-width:35px;height:35px;border-radius:9px;background:#193e31;border:1px solid #2c604c;display:grid;place-items:center;font-weight:800}.ball.boundary{color:var(--lime)}.ball.wicket{background:#512b2b;border-color:#854343;color:#ffb0a8}.empty{text-align:center;padding:24px}.footer{text-align:center;color:#779589;font-size:11px;margin-top:25px}@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:18px}.head{align-items:flex-start}.live{font-size:10px}}
+</style></head><body><main class="wrap">
+<header class="head"><div class="brand">STAR KING<small>CRICKET CLUB · HURLUNG</small></div><div class="live"><span class="dot"></span>LIVE SCORE</div></header>
+<section class="card"><div class="eyebrow" id="matchStatus">MATCH CENTRE</div><div class="match" id="matchTitle">Match not started</div>
+<div class="scoreline"><div><div class="team" id="teamA">Star King</div><div class="overs" id="oversA">0.0 overs</div></div><div class="score" id="scoreA">0/0</div></div>
+<div class="scoreline"><div><div class="team" id="teamB">Opponent</div><div class="overs" id="oversB">Yet to bat</div></div><div class="score" id="scoreB">—</div></div><div class="status" id="result">Waiting for match update…</div></section>
+<div class="grid"><section class="card"><div class="subhead">BATTING</div><div id="batters"><div class="empty">No batting details yet</div></div></section><section class="card"><div class="subhead">BOWLING</div><div id="bowlers"><div class="empty">No bowling details yet</div></div></section></div>
+<section class="card"><div class="subhead">THIS OVER</div><div class="recent" id="recent"><span class="muted">No balls yet</span></div></section>
+<section class="card"><div class="subhead">LAST UPDATE</div><div class="muted" id="updated">Waiting for score feed…</div></section>
+<footer class="footer">STAR KING CRICKET CLUB HURLUNG · SCORE UPDATES AUTOMATICALLY</footer></main>
+<script>
+const DATA_URL='https://raw.githubusercontent.com/rehanansari63577-ops/STAR-KING-CRICKET-CLUB/main/live-score/score.json';const el=id=>document.getElementById(id);const safe=(v,f='')=>v===undefined||v===null?f:String(v);
+function render(d){el('matchStatus').textContent=safe(d.status,'MATCH CENTRE').toUpperCase();el('matchTitle').textContent=safe(d.match,'Match not started');el('teamA').textContent=safe(d.teamA,'Star King');el('teamB').textContent=safe(d.teamB,'Opponent');el('scoreA').textContent=safe(d.scoreA,'0/0');el('scoreB').textContent=safe(d.scoreB,'—');el('oversA').textContent=safe(d.oversA,'0.0 overs');el('oversB').textContent=safe(d.oversB,'Yet to bat');el('result').textContent=safe(d.result,'Match in progress');
+const rows=(arr,kind)=>arr&&arr.length?arr.map(p=>'<div class="player"><span>'+safe(p.name,'—')+(p.striker?' *':'')+'</span><strong>'+safe(p.figures,kind==='bat'?'0 (0)':'0-0')+'</strong></div>').join(''):'<div class="empty">No '+(kind==='bat'?'batting':'bowling')+' details yet</div>';el('batters').innerHTML=rows(d.batters,'bat');el('bowlers').innerHTML=rows(d.bowlers,'bowl');el('recent').innerHTML=d.thisOver&&d.thisOver.length?d.thisOver.map(b=>'<span class="ball '+(b==='W'?'wicket':(['4','6'].includes(String(b))?'boundary':''))+'">'+safe(b)+'</span>').join(''):'<span class="muted">No balls yet</span>';el('updated').textContent=d.updatedAt?'Updated: '+d.updatedAt:'Score feed ready'}
+async function refresh(){try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('feed');render(await r.json())}catch(e){el('updated').textContent='Connecting to live score…'}}refresh();setInterval(refresh,5000);
+</script></body></html>
