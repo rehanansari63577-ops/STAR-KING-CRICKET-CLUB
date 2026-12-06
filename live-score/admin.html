@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b17"><title>Star King Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#061611;--line:#245344;--lime:#d8ff62;--muted:#a8c1b6;--white:#f5fff8}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#123a2c,var(--bg) 65%);font:16px system-ui,Arial;color:var(--white);display:grid;place-items:center;padding:20px}.panel{width:min(440px,100%);background:#103328;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 18px 50px #0005}h1{margin:0 0 5px;font-size:26px}.muted{color:var(--muted);font-size:14px;margin-bottom:22px}label{display:block;margin:14px 0 6px;font-size:13px;color:var(--muted)}input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#061611;color:white;font-size:16px}button{width:100%;padding:13px;border:0;border-radius:10px;background:var(--lime);color:#102016;font-weight:900;font-size:15px;margin-top:15px;cursor:pointer}.secondary{background:#1b4938;color:white}.msg{margin-top:15px;line-height:1.5;color:var(--lime);font-size:14px;overflow-wrap:anywhere}.hide{display:none}.stat{padding:13px;background:#061611;border:1px solid var(--line);border-radius:10px;margin-top:12px}.links{margin-top:18px;font-size:13px;color:var(--muted)}a{color:var(--lime)}
+</style></head><body><main class="panel">
+<div id="authBox"><h1>STAR KING ADMIN</h1><div class="muted">Secure scorer login · Only the approved admin email can access this page.</div>
+<label>Email</label><input id="email" type="email" autocomplete="email" value="rehanansari63577@gmail.com" readonly>
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+<button id="login">Login</button><button class="secondary" id="signup">Create Admin Account</button>
+<div class="msg" id="message">Use the approved email address shown above. Create your account once, then log in.</div></div>
+<div id="adminBox" class="hide"><h1>Admin Access</h1><div class="muted">You are signed in as the approved Star King scorer.</div><div class="stat" id="scoreStatus">Connecting to live score…</div><button id="logout">Logout</button><div class="links"><a href="./">Open public live score</a></div></div>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://exobjeussvqsxiwagvbe.supabase.co','sb_publishable_CXSFmpSNjDR4a8X5M2geBA_znLwdE5C');
+const $=id=>document.getElementById(id),email='rehanansari63577@gmail.com';
+function message(t){$('message').textContent=t}
+async function checkSession(){
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session){$('authBox').classList.remove('hide');$('adminBox').classList.add('hide');return}
+ const {data:admin,error}=await supabase.from('app_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+ if(error||!admin){await supabase.auth.signOut();message('This account is not approved for Admin access.');return}
+ $('authBox').classList.add('hide');$('adminBox').classList.remove('hide');loadScore();
+}
+$('signup').onclick=async()=>{
+ const p=$('password').value;if(p.length<8){message('Password must be at least 8 characters.');return}
+ const {error}=await supabase.auth.signUp({email,password:p});
+ message(error?error.message:'Account created. Check your email for the confirmation link, then return here and log in.');
+};
+$('login').onclick=async()=>{
+ const p=$('password').value;const {error}=await supabase.auth.signInWithPassword({email,password:p});
+ if(error){message(error.message);return}await checkSession();
+};
+$('logout').onclick=async()=>{await supabase.auth.signOut();checkSession()};
+async function loadScore(){
+ const {data,error}=await supabase.from('live_score').select('score,updated_at').eq('id',1).single();
+ $('scoreStatus').textContent=error?'Could not load score status.':(data.score.match||'Match not started')+' · Last updated '+new Date(data.updated_at).toLocaleString();
+ supabase.channel('admin-score-watch').on('postgres_changes',{event:'UPDATE',schema:'public',table:'live_score',filter:'id=eq.1'},p=>{$('scoreStatus').textContent=(p.new.score.match||'Match not started')+' · Score updated '+new Date(p.new.updated_at).toLocaleString()}).subscribe();
+}
+supabase.auth.onAuthStateChange(()=>checkSession());checkSession();
+</script></body></html>
