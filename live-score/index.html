@@ -11,9 +11,17 @@
 <section class="card"><div class="subhead">THIS OVER</div><div class="recent" id="recent"><span class="muted">No balls yet</span></div></section>
 <section class="card"><div class="subhead">LAST UPDATE</div><div class="muted" id="updated">Waiting for score feed…</div></section>
 <footer class="footer">STAR KING CRICKET CLUB HURLUNG · SCORE UPDATES AUTOMATICALLY</footer></main>
-<script>
-const DATA_URL='https://raw.githubusercontent.com/rehanansari63577-ops/STAR-KING-CRICKET-CLUB/main/live-score/score.json';const el=id=>document.getElementById(id);const safe=(v,f='')=>v===undefined||v===null?f:String(v);
-function render(d){el('matchStatus').textContent=safe(d.status,'MATCH CENTRE').toUpperCase();el('matchTitle').textContent=safe(d.match,'Match not started');el('teamA').textContent=safe(d.teamA,'Star King');el('teamB').textContent=safe(d.teamB,'Opponent');el('scoreA').textContent=safe(d.scoreA,'0/0');el('scoreB').textContent=safe(d.scoreB,'—');el('oversA').textContent=safe(d.oversA,'0.0 overs');el('oversB').textContent=safe(d.oversB,'Yet to bat');el('result').textContent=safe(d.result,'Match in progress');
-const rows=(arr,kind)=>arr&&arr.length?arr.map(p=>'<div class="player"><span>'+safe(p.name,'—')+(p.striker?' *':'')+'</span><strong>'+safe(p.figures,kind==='bat'?'0 (0)':'0-0')+'</strong></div>').join(''):'<div class="empty">No '+(kind==='bat'?'batting':'bowling')+' details yet</div>';el('batters').innerHTML=rows(d.batters,'bat');el('bowlers').innerHTML=rows(d.bowlers,'bowl');el('recent').innerHTML=d.thisOver&&d.thisOver.length?d.thisOver.map(b=>'<span class="ball '+(b==='W'?'wicket':(['4','6'].includes(String(b))?'boundary':''))+'">'+safe(b)+'</span>').join(''):'<span class="muted">No balls yet</span>';el('updated').textContent=d.updatedAt?'Updated: '+d.updatedAt:'Score feed ready'}
-async function refresh(){try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('feed');render(await r.json())}catch(e){el('updated').textContent='Connecting to live score…'}}refresh();setInterval(refresh,5000);
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://exobjeussvqsxiwagvbe.supabase.co','sb_publishable_CXSFmpSNjDR4a8X5M2geBA_znLwdE5C');
+const el=id=>document.getElementById(id);const safe=(v,f='')=>v===undefined||v===null?f:String(v);
+const esc=v=>safe(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(d,updatedAt){
+el('matchStatus').textContent=safe(d.status,'MATCH CENTRE').toUpperCase();el('matchTitle').textContent=safe(d.match,'Match not started');el('teamA').textContent=safe(d.teamA,'Star King');el('teamB').textContent=safe(d.teamB,'Opponent');el('scoreA').textContent=safe(d.scoreA,'0/0');el('scoreB').textContent=safe(d.scoreB,'—');el('oversA').textContent=safe(d.oversA,'0.0 overs');el('oversB').textContent=safe(d.oversB,'Yet to bat');el('result').textContent=safe(d.result,'Match in progress');
+const rows=(arr,kind)=>arr&&arr.length?arr.map(p=>'<div class="player"><span>'+esc(p.name||'—')+(p.striker?' *':'')+'</span><strong>'+esc(p.figures||(kind==='bat'?'0 (0)':'0-0'))+'</strong></div>').join(''):'<div class="empty">No '+(kind==='bat'?'batting':'bowling')+' details yet</div>';
+el('batters').innerHTML=rows(d.batters,'bat');el('bowlers').innerHTML=rows(d.bowlers,'bowl');el('recent').innerHTML=d.thisOver&&d.thisOver.length?d.thisOver.map(b=>'<span class="ball '+(b==='W'?'wicket':(['4','6'].includes(String(b))?'boundary':''))+'">'+esc(b)+'</span>').join(''):'<span class="muted">No balls yet</span>';el('updated').textContent='Updated: '+(updatedAt?new Date(updatedAt).toLocaleString():'Waiting for score feed…');
+}
+async function load(){const {data,error}=await supabase.from('live_score').select('score,updated_at').eq('id',1).single();if(error){el('updated').textContent='Connecting to live score…';return}render(data.score||{},data.updated_at)}
+load();
+supabase.channel('public-live-score').on('postgres_changes',{event:'UPDATE',schema:'public',table:'live_score',filter:'id=eq.1'},payload=>render(payload.new.score||{},payload.new.updated_at)).subscribe();
 </script></body></html>
