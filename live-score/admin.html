@@ -24,7 +24,7 @@ async function checkSession(){
 }
 $('signup').onclick=async()=>{
  const p=$('password').value;if(p.length<8){message('Password must be at least 8 characters.');return}
- const {error}=await supabase.auth.signUp({email,password:p});
+ const {error}=await supabase.auth.signUp({email,password:p,options:{emailRedirectTo:'https://rehanansari63577-ops.github.io/STAR-KING-CRICKET-CLUB/live-score/admin.html'}});
  message(error?error.message:'Account created. Check your email for the confirmation link, then return here and log in.');
 };
 $('login').onclick=async()=>{
