@@ -1,57 +1,76 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b17"><link rel="icon" type="image/png" href="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png"><link rel="apple-touch-icon" href="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png"><meta name="description" content="Follow Star King Cricket Club Hurlung live cricket scores, match updates, scorecards, player statistics and commentary."><meta name="robots" content="index, follow"><meta name="google-site-verification" content="DPXtX7yBq-BhZkqSvzIftlk4up1p3u9Gsig1bOal1ps"><link rel="canonical" href="https://rehanansari63577-ops.github.io/STAR-KING-CRICKET-CLUB/live-score/"><meta property="og:title" content="Star King Live Score | Hurlung"><meta property="og:description" content="Live cricket scores, scorecards and match updates from Star King Cricket Club Hurlung."><meta property="og:type" content="website"><meta property="og:image" content="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png"><title>Star King Live Score | Hurlung Cricket</title>
 <style>
-:root{color-scheme:light;--line:#d9e5eb;--muted:#657985;--ink:#18313d}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7fbfd,#eaf3f7 52%,#f8fbfc);font:16px system-ui,Arial;color:var(--ink);min-height:100vh}
-.wrap{width:min(900px,calc(100% - 28px));margin:auto;padding:24px 0 50px}.head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:0 0 18px}
-.brand-wrap{display:flex;align-items:center;gap:12px}.brand-mark{width:54px;height:54px;flex:none;filter:drop-shadow(0 4px 7px #245b7020)}.brand{font-weight:950;letter-spacing:1.5px;color:#174d63;font-size:19px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
-.live{color:#28728a;font-size:12px;font-weight:900;letter-spacing:1.5px;background:#e4f2f6;border:1px solid #cfe4ec;border-radius:30px;padding:9px 13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#48a27e;margin-right:7px}
-.card{margin-top:20px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #28566b0c}.eyebrow,.subhead{color:#347f96;font-size:11px;font-weight:900;letter-spacing:2px}.match{font-size:clamp(22px,5vw,34px);font-weight:900;margin:8px 0 20px;color:#193b4a}
-.scoreline{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-top:1px solid #e8eef1;padding:17px 0}.team{font-weight:800;font-size:19px;color:#254653}.team-line{display:flex;align-items:center;gap:11px}.team-logo{width:58px;height:58px;object-fit:contain;border-radius:12px;background:#10202b;flex:none;box-shadow:0 3px 10px #18313d18}.score{font-size:clamp(27px,6vw,42px);font-weight:950;font-variant-numeric:tabular-nums;color:#17627c}.overs{color:var(--muted);font-size:13px}.status{margin-top:10px;color:#28728a;font-weight:750}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.subhead{margin-bottom:12px}.player{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #edf1f3;gap:12px;color:#284653}.muted,.empty{color:var(--muted)}.recent{display:flex;gap:8px;flex-wrap:wrap}.ball{min-width:35px;height:35px;border-radius:9px;background:#eaf3f6;border:1px solid #d2e4ea;display:grid;place-items:center;font-weight:800;color:#245b70}.ball.boundary{color:#17627c;background:#e1f1f5}.ball.wicket{background:#fff0ed;border-color:#f0d0c9;color:#a34d40}.empty{text-align:center;padding:24px}.footer{text-align:center;color:#81939b;font-size:11px;margin-top:25px}.strike-label{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:5px;background:#dff1e8;color:#236747;font-size:9px;font-weight:800;letter-spacing:.4px;vertical-align:middle}
-.management{margin-top:16px;padding:16px 20px;border-radius:16px;background:linear-gradient(120deg,#102d2b,#1d4b43);border:1px solid #c69a45;box-shadow:0 8px 22px #18313d16;display:flex;justify-content:center;gap:clamp(18px,5vw,52px);flex-wrap:wrap;text-align:center}.management-item{min-width:150px}.management-label{display:block;color:#e5c77e;font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:5px}.management-name{color:#fff;font-weight:850;font-size:16px;letter-spacing:.2px}
-/* Google-style cricket scorecard */
-.score-tabs{display:flex;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}.score-tab{flex:1;text-align:center;padding:14px 8px;font-size:12px;font-weight:900;letter-spacing:.8px;color:#73838b;border:0;border-bottom:3px solid transparent;background:transparent;cursor:pointer;font-family:inherit}.score-tab.active{color:#17627c;border-color:#17627c;background:#f7fbfc}.innings-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f7fafb;border-bottom:1px solid var(--line);font-weight:850}.score-table{width:100%;border-collapse:collapse;font-size:13px}.score-table th{color:#71818a;font-weight:800;text-align:right;padding:10px 7px;border-bottom:1px solid var(--line);white-space:nowrap}.score-table th:first-child,.score-table td:first-child{text-align:left;padding-left:14px}.score-table td{padding:12px 7px;text-align:right;border-bottom:1px solid #edf1f3;white-space:nowrap}.score-table .player-name{font-weight:750;color:#254653;white-space:normal;min-width:105px}.dismissal{display:block;font-size:11px;color:#7c8b92;font-weight:500;margin-top:3px}.score-section{padding:0;overflow:hidden}.section-title{padding:17px 16px 10px;color:#347f96;font-size:11px;font-weight:900;letter-spacing:1.6px}.fall-text{padding:0 16px 17px;font-size:12px;line-height:1.7;color:#526772}.commentary-row{padding:12px 16px;border-bottom:1px solid #edf1f3;font-size:13px}.commentary-row b{color:#17627c}.score-section .empty{padding:18px}@media(max-width:420px){.management{gap:14px}.management-item{min-width:125px}.management-name{font-size:14px}}\n@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:18px}.head{align-items:flex-start}.live{font-size:10px;padding:8px 10px}.brand-mark{width:46px;height:46px}.brand{font-size:17px}}
-
-/* Match the official Star King navy-and-gold website theme */
-:root{color-scheme:dark;--line:#293a56;--muted:#aab6ca;--ink:#f7f8fc}
-body{background:radial-gradient(ellipse at 50% 0%,#1b3456 0%,#080d18 58%,#070b14 100%);color:var(--ink)}
-.head{border-color:var(--line)}
-.brand-mark{width:56px;height:56px;object-fit:contain;border-radius:15px;background:linear-gradient(145deg,#1c3151,#0b1220);border:1px solid #f6c85f88;padding:4px;filter:drop-shadow(0 4px 9px #0005)}
-.brand{color:#f6c85f}.brand small{color:#aab6ca}
-.live{color:#f6c85f;background:#f6c85f12;border-color:#f6c85f55}.dot{background:#55d69a}
-.card{background:linear-gradient(145deg,#14223a,#0e1726);border-color:#ffffff18;box-shadow:0 15px 35px #0003}
-.match,.team,.score-table .player-name{color:#f7f8fc}.score{color:#f6c85f}
-.eyebrow,.subhead{color:#f6c85f}.overs,.muted,.empty{color:#aab6ca}
-.scoreline{border-color:#ffffff18}.score-tabs{background:#101a2b;border-color:#ffffff18}
-.score-tab{color:#aab6ca}.score-tab.active{color:#f6c85f;border-color:#f6c85f;background:#f6c85f0d}
-.innings-head{background:#101a2b;border-color:#ffffff18;color:#f7f8fc}
-.score-table th{color:#aab6ca;border-color:#ffffff18}.score-table td{border-color:#ffffff12}
-.score-section .section-title{color:#f6c85f}.commentary-row{border-color:#ffffff15;color:#e7edf7}
-.commentary-row b{color:#f6c85f}.ball{background:#20395d;border-color:#ffffff20;color:#fff}.ball.boundary{color:#f6c85f;background:#f6c85f15}.ball.wicket{background:#5b2929;border-color:#a34d40;color:#ffd4cc}
-.management{background:linear-gradient(120deg,#101a2b,#1b3456);border-color:#f6c85f88}
-.management-label{color:#f6c85f}.management-name{color:#fff}
-.team-logo{background:#101a2b}.footer{color:#91a1bb}
-
-/* Circular Star King crest treatment */
-.brand-mark{width:68px;height:68px;border-radius:50%;object-fit:contain;padding:5px;background:radial-gradient(circle,#203b60 0%,#0b1424 72%);border:2px solid #f6c85f;box-shadow:0 0 0 4px #f6c85f18,0 8px 22px #0007}
-.team-logo{width:58px;height:58px;border-radius:50%;object-fit:contain;padding:5px;border:1.5px solid #f6c85f88;background:#101a2b}
-@media(max-width:620px){.brand-mark{width:58px;height:58px}.team-logo{width:50px;height:50px}}
-
-/* International-style broadcast match centre */
-.match-extras{margin-top:16px;border:1px solid #f6c85f40;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#14223a,#0b1422);box-shadow:0 12px 28px #0003}
-.extras-heading{display:flex;justify-content:space-between;gap:12px;padding:13px 17px;background:#f6c85f12;border-bottom:1px solid #f6c85f25;color:#f6c85f;font-size:10px;font-weight:950;letter-spacing:1.7px}
+:root{color-scheme:dark;--bg:#080e18;--panel:#111d2d;--panel2:#17263a;--line:#26384d;--ink:#f4f7fb;--muted:#9aacc0;--gold:#f3bd55;--green:#39c58b;--blue:#5ea9dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#203b5b 0%,#0b1422 48%,#070c14 100%);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button{font:inherit}
+.wrap{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:24px 0 48px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 0 20px;border-bottom:1px solid #ffffff18}
+.brand-wrap{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{width:62px;height:62px;flex:none;object-fit:contain;border-radius:50%;padding:5px;background:#102038;border:2px solid var(--gold);box-shadow:0 0 0 5px #f3bd5518,0 8px 22px #0006}
+.brand{font-size:20px;font-weight:950;letter-spacing:1.6px;color:#fff;line-height:1.15}
+.brand small{display:block;margin-top:6px;color:#aabbd0;font-size:10px;font-weight:800;letter-spacing:2.1px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #39c58b55;border-radius:30px;background:#39c58b12;color:#83e5b9;font-size:11px;font-weight:950;letter-spacing:1.5px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #39c58b20;animation:pulse 1.7s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #39c58b08}}
+.management{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin:16px 0 20px;padding:13px 10px;background:linear-gradient(100deg,#111d2d,#172b42);border:1px solid #f3bd5540;border-radius:13px}
+.management-item{min-width:180px;padding:3px 22px;text-align:center;border-right:1px solid #ffffff18}
+.management-item:last-child{border:0}
+.management-label{display:block;margin-bottom:3px;color:var(--gold);font-size:9px;font-weight:950;letter-spacing:1.5px;text-transform:uppercase}
+.management-name{color:#fff;font-size:14px;font-weight:850}
+.card{margin-top:18px;padding:22px;background:linear-gradient(145deg,#142237,#0e1928);border:1px solid #ffffff17;border-radius:15px;box-shadow:0 12px 34px #0003}
+.eyebrow,.subhead,.section-title{color:var(--gold);font-size:10px;font-weight:950;letter-spacing:1.8px}
+.match{margin:5px 0 15px;font-size:clamp(23px,3.4vw,36px);font-weight:950;line-height:1.2;color:#fff}
+.scoreline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:15px 0;border-top:1px solid #ffffff16}
+.team-line{display:flex;align-items:center;gap:12px}
+.team{color:#eaf0f8;font-size:18px;font-weight:850}
+.team-logo{width:48px;height:48px;flex:none;object-fit:contain;border-radius:50%;padding:4px;background:#0b1524;border:1px solid #f3bd5580}
+.score{color:var(--gold);font-size:clamp(29px,5vw,43px);font-weight:950;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.overs{margin:4px 0 0 60px;color:var(--muted);font-size:12px}
+.status{margin-top:8px;padding:10px 12px;border-radius:8px;background:#f3bd550d;color:#f6d18a;font-size:13px;font-weight:750}
+.match-extras{margin-top:18px;overflow:hidden;border:1px solid #f3bd5540;border-radius:15px;background:#101b2a;box-shadow:0 12px 30px #0003}
+.extras-heading{display:flex;justify-content:space-between;gap:12px;padding:12px 17px;background:#f3bd5512;border-bottom:1px solid #f3bd5528;color:var(--gold);font-size:10px;font-weight:950;letter-spacing:1.7px}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #ffffff16}
-.metric{padding:16px 10px;text-align:center;border-right:1px solid #ffffff12}.metric:last-child{border:0}
-.metric small,.live-player small,.match-info small{display:block;color:#aab6ca;font-size:9px;font-weight:900;letter-spacing:1.3px;margin-bottom:7px}
-.metric strong{font-size:clamp(19px,3vw,26px);color:#f6c85f;font-variant-numeric:tabular-nums}
-.players-live{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff16}
-.live-player{background:#101a2b;padding:15px 16px;min-width:0}
-.live-player strong{display:block;color:#fff;font-size:14px;overflow-wrap:anywhere}.live-player span{display:block;color:#aab6ca;font-size:11px;margin-top:5px}
-.match-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:15px 17px;background:#0c1524}
-.match-info b{display:block;color:#edf2fa;font-size:12px;line-height:1.5}
-#commentaryPanel .commentary-row[style]{background:#172943!important;color:#e7edf7}
-@media(max-width:520px){.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #ffffff12}.players-live{grid-template-columns:1fr}.live-player{padding:12px 16px}.match-info{grid-template-columns:1fr 1fr}.match-info>div:first-child{grid-column:1/-1}}
+.metric{padding:16px 10px;text-align:center;border-right:1px solid #ffffff12}
+.metric:last-child{border:0}
+.metric small,.live-player small,.match-info small{display:block;margin-bottom:6px;color:#9aacc0;font-size:9px;font-weight:900;letter-spacing:1.35px}
+.metric strong{color:var(--gold);font-size:clamp(20px,3vw,27px);font-weight:950;font-variant-numeric:tabular-nums}
+.players-live{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff18}
+.live-player{min-width:0;padding:15px 18px;background:#111d2d}
+.live-player strong{display:block;overflow-wrap:anywhere;color:#fff;font-size:15px;font-weight:850}
+.live-player span{display:block;margin-top:4px;color:#aabbd0;font-size:11px}
+.match-info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:15px 18px;background:#0b1523}
+.match-info b{display:block;color:#e9eff7;font-size:12px;line-height:1.5}
+.score-tabs{display:flex;gap:5px;margin-top:18px;padding:5px;background:#0d1827;border:1px solid #ffffff1b;border-radius:12px}
+.score-tab{flex:1;padding:12px 10px;border:0;border-radius:8px;border-bottom:2px solid transparent;background:transparent;color:#9aacc0;cursor:pointer;font-size:11px;font-weight:950;letter-spacing:1.1px;transition:.18s}
+.score-tab:hover{color:#fff;background:#ffffff08}
+.score-tab.active{color:var(--gold);background:#f3bd5512;border-bottom-color:var(--gold)}
+.score-section{padding:0;overflow:hidden}
+.innings-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;background:#17263a;border-bottom:1px solid #ffffff17;color:#fff;font-weight:900}
+.section-title{padding:17px 18px 9px}
+.score-table{width:100%;border-collapse:collapse;font-size:12px}
+.score-table th{padding:10px 8px;border-bottom:1px solid #ffffff18;color:#9aacc0;text-align:right;font-size:9px;font-weight:950;letter-spacing:1px;white-space:nowrap}
+.score-table th:first-child,.score-table td:first-child{padding-left:18px;text-align:left}
+.score-table td{padding:12px 8px;border-bottom:1px solid #ffffff10;color:#e3eaf3;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score-table .player-name{min-width:120px;color:#fff;font-weight:850;white-space:normal}
+.dismissal{display:block;margin-top:3px;color:#9aacc0;font-size:10px;font-weight:500}
+.strike-label{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:5px;background:#39c58b20;color:#79e0b1;font-size:9px;font-weight:900}
+.fall-text{padding:0 18px 16px;color:#b8c5d5;font-size:12px;line-height:1.8}
+.recent{display:flex;flex-wrap:wrap;gap:7px;padding:0 18px 17px}
+.ball{display:grid;min-width:34px;height:34px;place-items:center;padding:0 8px;border:1px solid #ffffff20;border-radius:8px;background:#20344d;color:#fff;font-size:12px;font-weight:900}
+.ball.boundary{border-color:#f3bd5555;background:#f3bd5517;color:var(--gold)}
+.ball.wicket{border-color:#dc777755;background:#6b3030;color:#ffe0dc}
+.commentary-row{padding:13px 18px;border-bottom:1px solid #ffffff12;color:#dce5f0;font-size:13px;line-height:1.65}
+.commentary-row b{color:var(--gold)}
+.empty{padding:22px 18px;color:#9aacc0;text-align:center;font-size:13px}
+.muted{color:#9aacc0}
+.subhead{margin-bottom:9px}
+.footer{margin-top:25px;color:#8093aa;text-align:center;font-size:10px;font-weight:750;letter-spacing:1.2px}
+@media(min-width:900px){.card:not(.score-section){padding:25px 28px}.match-extras{margin-top:20px}}
+@media(max-width:680px){.wrap{width:min(100% - 22px,560px);padding-top:15px}.brand-mark{width:52px;height:52px}.brand{font-size:17px}.brand small{font-size:8px;letter-spacing:1.5px}.live{padding:8px 10px;font-size:9px}.management-item{min-width:33.33%;padding:4px 8px}.management-label{font-size:8px;letter-spacing:1px}.management-name{font-size:12px}.card{padding:17px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #ffffff12}.players-live{grid-template-columns:1fr}.live-player{padding:12px 16px}.match-info{grid-template-columns:1fr 1fr}.match-info>div:first-child{grid-column:1/-1}.team{font-size:16px}.team-logo{width:42px;height:42px}.overs{margin-left:54px}}
+@media(max-width:390px){.head{align-items:flex-start}.brand-wrap{gap:9px}.brand-mark{width:46px;height:46px}.brand{font-size:15px}.live{font-size:8px;padding:7px 8px}.management-item{min-width:50%;border-right:0}.management-item:last-child{min-width:100%;margin-top:7px}.score-table{font-size:11px}.score-table th,.score-table td{padding:10px 5px}.score-table th:first-child,.score-table td:first-child{padding-left:10px}.score-table .player-name{min-width:95px}}
 </style></head><body><main class="wrap">
 <header class="head"><div class="brand-wrap"><img class="brand-mark" src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"><div class="brand">STAR KING<small>CRICKET CLUB · HURLUNG</small></div></div><div class="live"><span class="dot"></span>LIVE SCORE</div></header>
 <section class="management" aria-label="Club management">
