@@ -12,8 +12,28 @@
 .management{margin-top:16px;padding:16px 20px;border-radius:16px;background:linear-gradient(120deg,#102d2b,#1d4b43);border:1px solid #c69a45;box-shadow:0 8px 22px #18313d16;display:flex;justify-content:center;gap:clamp(18px,5vw,52px);flex-wrap:wrap;text-align:center}.management-item{min-width:150px}.management-label{display:block;color:#e5c77e;font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:5px}.management-name{color:#fff;font-weight:850;font-size:16px;letter-spacing:.2px}
 /* Google-style cricket scorecard */
 .score-tabs{display:flex;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}.score-tab{flex:1;text-align:center;padding:14px 8px;font-size:12px;font-weight:900;letter-spacing:.8px;color:#73838b;border-bottom:3px solid transparent}.score-tab.active{color:#17627c;border-color:#17627c;background:#f7fbfc}.innings-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f7fafb;border-bottom:1px solid var(--line);font-weight:850}.score-table{width:100%;border-collapse:collapse;font-size:13px}.score-table th{color:#71818a;font-weight:800;text-align:right;padding:10px 7px;border-bottom:1px solid var(--line);white-space:nowrap}.score-table th:first-child,.score-table td:first-child{text-align:left;padding-left:14px}.score-table td{padding:12px 7px;text-align:right;border-bottom:1px solid #edf1f3;white-space:nowrap}.score-table .player-name{font-weight:750;color:#254653;white-space:normal;min-width:105px}.dismissal{display:block;font-size:11px;color:#7c8b92;font-weight:500;margin-top:3px}.score-section{padding:0;overflow:hidden}.section-title{padding:17px 16px 10px;color:#347f96;font-size:11px;font-weight:900;letter-spacing:1.6px}.fall-text{padding:0 16px 17px;font-size:12px;line-height:1.7;color:#526772}.commentary-row{padding:12px 16px;border-bottom:1px solid #edf1f3;font-size:13px}.commentary-row b{color:#17627c}.score-section .empty{padding:18px}@media(max-width:420px){.management{gap:14px}.management-item{min-width:125px}.management-name{font-size:14px}}\n@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:18px}.head{align-items:flex-start}.live{font-size:10px;padding:8px 10px}.brand-mark{width:46px;height:46px}.brand{font-size:17px}}
+
+/* Match the official Star King navy-and-gold website theme */
+:root{color-scheme:dark;--line:#293a56;--muted:#aab6ca;--ink:#f7f8fc}
+body{background:radial-gradient(ellipse at 50% 0%,#1b3456 0%,#080d18 58%,#070b14 100%);color:var(--ink)}
+.head{border-color:var(--line)}
+.brand-mark{width:56px;height:56px;object-fit:contain;border-radius:15px;background:linear-gradient(145deg,#1c3151,#0b1220);border:1px solid #f6c85f88;padding:4px;filter:drop-shadow(0 4px 9px #0005)}
+.brand{color:#f6c85f}.brand small{color:#aab6ca}
+.live{color:#f6c85f;background:#f6c85f12;border-color:#f6c85f55}.dot{background:#55d69a}
+.card{background:linear-gradient(145deg,#14223a,#0e1726);border-color:#ffffff18;box-shadow:0 15px 35px #0003}
+.match,.team,.score-table .player-name{color:#f7f8fc}.score{color:#f6c85f}
+.eyebrow,.subhead{color:#f6c85f}.overs,.muted,.empty{color:#aab6ca}
+.scoreline{border-color:#ffffff18}.score-tabs{background:#101a2b;border-color:#ffffff18}
+.score-tab{color:#aab6ca}.score-tab.active{color:#f6c85f;border-color:#f6c85f;background:#f6c85f0d}
+.innings-head{background:#101a2b;border-color:#ffffff18;color:#f7f8fc}
+.score-table th{color:#aab6ca;border-color:#ffffff18}.score-table td{border-color:#ffffff12}
+.score-section .section-title{color:#f6c85f}.commentary-row{border-color:#ffffff15;color:#e7edf7}
+.commentary-row b{color:#f6c85f}.ball{background:#20395d;border-color:#ffffff20;color:#fff}.ball.boundary{color:#f6c85f;background:#f6c85f15}.ball.wicket{background:#5b2929;border-color:#a34d40;color:#ffd4cc}
+.management{background:linear-gradient(120deg,#101a2b,#1b3456);border-color:#f6c85f88}
+.management-label{color:#f6c85f}.management-name{color:#fff}
+.team-logo{background:#101a2b}.footer{color:#91a1bb}
 </style></head><body><main class="wrap">
-<header class="head"><div class="brand-wrap"><svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="Star King Cricket Club logo"><defs><linearGradient id="skg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f9ab2"/><stop offset="1" stop-color="#174f68"/></linearGradient></defs><path d="M50 4 61 28 87 31 68 49 73 76 50 64 27 76 32 49 13 31 39 28Z" fill="url(#skg)"/><path d="M50 20 57 38 76 40 62 53 66 72 50 63 34 72 38 53 24 40 43 38Z" fill="#fff"/><path d="M50 30 55 43 69 44 58 53 61 67 50 60 39 67 42 53 31 44 45 43Z" fill="#d9a94a"/><path d="M19 83h62" stroke="#174f68" stroke-width="5" stroke-linecap="round"/></svg><div class="brand">STAR KING<small>CRICKET CLUB · HURLUNG</small></div></div><div class="live"><span class="dot"></span>LIVE SCORE</div></header>
+<header class="head"><div class="brand-wrap"><img class="brand-mark" src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"><div class="brand">STAR KING<small>CRICKET CLUB · HURLUNG</small></div></div><div class="live"><span class="dot"></span>LIVE SCORE</div></header>
 <section class="management" aria-label="Club management">
 <div class="management-item"><span class="management-label">Owner</span><span class="management-name">Ehsan Ahmad</span></div>
 <div class="management-item"><span class="management-label">Co-owner &amp; Management</span><span class="management-name">Sagir Ansari</span></div>
