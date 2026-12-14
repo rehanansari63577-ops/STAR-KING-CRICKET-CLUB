@@ -71,6 +71,57 @@ button{font:inherit}
 @media(min-width:900px){.card:not(.score-section){padding:25px 28px}.match-extras{margin-top:20px}}
 @media(max-width:680px){.wrap{width:min(100% - 22px,560px);padding-top:15px}.brand-mark{width:52px;height:52px}.brand{font-size:17px}.brand small{font-size:8px;letter-spacing:1.5px}.live{padding:8px 10px;font-size:9px}.management-item{min-width:33.33%;padding:4px 8px}.management-label{font-size:8px;letter-spacing:1px}.management-name{font-size:12px}.card{padding:17px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #ffffff12}.players-live{grid-template-columns:1fr}.live-player{padding:12px 16px}.match-info{grid-template-columns:1fr 1fr}.match-info>div:first-child{grid-column:1/-1}.team{font-size:16px}.team-logo{width:42px;height:42px}.overs{margin-left:54px}}
 @media(max-width:390px){.head{align-items:flex-start}.brand-wrap{gap:9px}.brand-mark{width:46px;height:46px}.brand{font-size:15px}.live{font-size:8px;padding:7px 8px}.management-item{min-width:50%;border-right:0}.management-item:last-child{min-width:100%;margin-top:7px}.score-table{font-size:11px}.score-table th,.score-table td{padding:10px 5px}.score-table th:first-child,.score-table td:first-child{padding-left:10px}.score-table .player-name{min-width:95px}}
+
+/* Light Cricbuzz-inspired match centre */
+:root{color-scheme:light;--bg:#f1f3f4;--panel:#fff;--panel2:#f6f8f9;--line:#dfe4e6;--ink:#202b30;--muted:#68777d;--gold:#078b72;--green:#078b72;--blue:#2453a6}
+body{background:#f1f3f4;color:#202b30}
+.head{border-bottom:1px solid #dce2e4}
+.brand{color:#202b30}.brand small{color:#68777d}
+.brand-mark{background:#fff;border-color:#078b72;box-shadow:0 0 0 4px #078b7212,0 3px 12px #0001}
+.live{border-color:#b8e2d8;background:#e8f6f1;color:#078b72}
+.dot{background:#078b72;box-shadow:0 0 0 4px #078b7218}
+.management{background:#fff;border:1px solid #dce2e4;border-radius:5px;box-shadow:0 1px 3px #00000008}
+.management-item{border-color:#e6eaec}.management-label{color:#078b72}.management-name{color:#26343a}
+.card{background:#fff;border:1px solid #dce2e4;border-radius:5px;box-shadow:0 1px 3px #00000008}
+.eyebrow,.subhead,.section-title{color:#078b72}
+.match{color:#202b30}
+.scoreline{border-color:#edf0f1}
+.team{color:#26343a}.team-logo{background:#f6f8f9;border-color:#dce2e4}
+.score{color:#202b30}
+.overs,.muted{color:#68777d}
+.status{background:#e8f6f1;color:#087a65;border-radius:3px}
+.match-extras{background:#fff;border:1px solid #dce2e4;border-radius:5px;box-shadow:0 1px 3px #00000008}
+.extras-heading{background:#f6f8f9;border-color:#e4e9ea;color:#078b72}
+.metrics{border-color:#edf0f1}.metric{border-color:#edf0f1}.metric small,.live-player small,.match-info small{color:#718087}.metric strong{color:#26343a}
+.players-live{background:#e6eaec}.live-player{background:#fff}.live-player strong{color:#26343a}.live-player span{color:#68777d}
+.match-info{background:#f7f9f9}.match-info b{color:#26343a}
+.score-tabs{display:flex;gap:0;margin-top:16px;padding:0;background:#fff;border:1px solid #dce2e4;border-bottom:0;border-radius:5px 5px 0 0;overflow-x:auto}
+.score-tab{flex:none;min-width:95px;padding:13px 15px;border:0;border-bottom:3px solid transparent;border-radius:0;background:#fff;color:#58676d;cursor:pointer;font-size:11px;font-weight:900;letter-spacing:.6px}
+.score-tab:hover{color:#078b72;background:#f7f9f9}.score-tab.active{color:#078b72;background:#fff;border-bottom-color:#078b72}
+.score-section{background:#fff;border-color:#dce2e4;box-shadow:none}
+.innings-head{background:#193e89;color:#fff;border-color:#193e89}
+.section-title{padding:17px 18px 9px}
+.score-table th{background:#edf0f1;color:#66757b;border-color:#e1e6e8}
+.score-table td{color:#26343a;border-color:#edf0f1}
+.score-table .player-name{color:#2466a6}
+.dismissal{color:#68777d}.strike-label{background:#e8f6f1;color:#078b72}
+.fall-text{color:#68777d}
+.ball{border-color:#dce3e6;background:#edf1f2;color:#26343a}
+.ball.boundary{border-color:#b8e2d8;background:#e8f6f1;color:#078b72}
+.ball.wicket{border-color:#e8b8b8;background:#fff0f0;color:#b33b3b}
+.commentary-row{border-color:#edf0f1;color:#34434a}.commentary-row b{color:#078b72}
+.empty{color:#68777d}
+.footer{color:#68777d}
+.match-tab-panel{display:none;margin-top:0;background:#fff;border:1px solid #dce2e4;border-radius:0 0 5px 5px;padding:18px;min-height:170px}
+.match-tab-panel.active{display:block}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.info-row{display:flex;justify-content:space-between;gap:12px;padding:12px 3px;border-bottom:1px solid #edf0f1;font-size:13px}
+.info-row span{color:#68777d}.info-row b{color:#26343a;text-align:right}
+.match-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.match-stat{padding:13px;background:#f6f8f9;border:1px solid #e6eaec;border-radius:4px}
+.match-stat small{display:block;color:#68777d;font-size:9px;font-weight:900;letter-spacing:1px}.match-stat b{display:block;margin-top:5px;font-size:20px;color:#26343a}
+.match-graph{display:block;width:100%;height:190px;background:#fff;border:1px solid #e3e7e8}
+@media(max-width:680px){.info-grid{grid-template-columns:1fr}.match-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.score-tab{min-width:88px;padding:12px 10px;font-size:10px}}
 </style></head><body><main class="wrap">
 <header class="head"><div class="brand-wrap"><img class="brand-mark" src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"><div class="brand">STAR KING<small>CRICKET CLUB · HURLUNG</small></div></div><div class="live"><span class="dot"></span>LIVE SCORE</div></header>
 <section class="management" aria-label="Club management">
@@ -96,14 +147,36 @@ button{font:inherit}
 </div>
 <div class="match-info"><div><small>VENUE</small><b id="venue">Hurlung Cricket Ground</b></div><div><small>TOSS</small><b id="toss">—</b></div><div><small>INNINGS</small><b id="inningsInfo">—</b></div></div>
 </section>
-<nav class="score-tabs" role="tablist" aria-label="Match details"><button type="button" class="score-tab active" id="scorecardTab" role="tab" aria-selected="true" aria-controls="scorecardPanel">SCORECARD</button><button type="button" class="score-tab" id="commentaryTab" role="tab" aria-selected="false" aria-controls="commentaryPanel">COMMENTARY</button></nav>
-<section id="scorecardPanel" role="tabpanel" aria-labelledby="scorecardTab" class="card score-section" style="margin-top:0;border-radius:0 0 16px 16px"><div class="innings-head"><span id="inningsName">Batting</span><span id="inningsTotal">—</span></div>
+<nav class="score-tabs" role="tablist" aria-label="Match details">
+<button type="button" class="score-tab active" data-panel="infoPanel">INFO</button>
+<button type="button" class="score-tab" data-panel="livePanel">LIVE</button>
+<button type="button" class="score-tab" data-panel="scorecardPanel">SCORECARD</button>
+<button type="button" class="score-tab" data-panel="squadsPanel">SQUADS</button>
+<button type="button" class="score-tab" data-panel="oversPanel">OVERS</button>
+<button type="button" class="score-tab" data-panel="graphsPanel">GRAPHS</button>
+<button type="button" class="score-tab" data-panel="commentaryPanel">COMMENTARY</button>
+</nav>
+<section id="infoPanel" class="match-tab-panel active"><h3>Match Information</h3><div class="info-grid">
+<div class="info-row"><span>Match</span><b id="infoMatch">Star King vs Champion Challengers</b></div>
+<div class="info-row"><span>Tournament</span><b>Hurlung Premier League · Season 4</b></div>
+<div class="info-row"><span>Venue</span><b id="infoVenue">Hurlung Cricket Ground</b></div>
+<div class="info-row"><span>Toss</span><b id="infoToss">To be updated</b></div>
+<div class="info-row"><span>Match status</span><b id="infoStatus">Upcoming</b></div>
+<div class="info-row"><span>Result</span><b id="infoResult">Not started</b></div>
+</div></section>
+<section id="livePanel" class="match-tab-panel"><h3>Live Match Statistics</h3><div class="match-stat-grid">
+<div class="match-stat"><small>RUN RATE</small><b id="tabRunRate">—</b></div><div class="match-stat"><small>REQUIRED RATE</small><b id="tabReqRate">—</b></div><div class="match-stat"><small>TARGET</small><b id="tabTarget">—</b></div><div class="match-stat"><small>PARTNERSHIP</small><b id="tabPartnership">—</b></div>
+</div><div class="info-grid"><div class="info-row"><span>Striker</span><b id="tabStriker">—</b></div><div class="info-row"><span>Non-striker</span><b id="tabNonStriker">—</b></div><div class="info-row"><span>Current bowler</span><b id="tabBowler">—</b></div><div class="info-row"><span>Innings</span><b id="tabInnings">—</b></div></div></section>
+<section id="squadsPanel" class="match-tab-panel"><h3>Playing XI</h3><div class="info-grid"><div><h4>Star King</h4><div id="squadA" class="empty">Playing XI will appear when confirmed.</div></div><div><h4>Champion Challengers</h4><div id="squadB" class="empty">Playing XI will appear when confirmed.</div></div></div></section>
+<section id="oversPanel" class="match-tab-panel"><h3>Over-by-over Summary</h3><div id="overSummary" class="empty">Over summaries will appear as scoring updates are recorded.</div></section>
+<section id="graphsPanel" class="match-tab-panel"><h3>Match Graphs</h3><h4>Winning Percentage</h4><div id="winProbText" class="muted">Will appear when verified probability data is available.</div><div class="probability-track" style="height:12px;background:#e5eaec;border-radius:8px;overflow:hidden;margin:10px 0 18px"><div id="winProbBar" style="height:100%;width:0;background:#078b72"></div></div><h4>Run Progression</h4><canvas id="runsGraph" class="match-graph" width="900" height="190"></canvas><p class="muted">Graphs use recorded match data only.</p></section>
+<section id="scorecardPanel" class="match-tab-panel"><div class="innings-head"><span id="inningsName">Batting</span><span id="inningsTotal">—</span></div>
 <div class="section-title">BATTING</div><div id="batters"><div class="empty">No batting details yet</div></div>
 <div class="section-title">BOWLING</div><div id="bowlers"><div class="empty">No bowling details yet</div></div>
 <div class="section-title">FALL OF WICKETS</div><div class="fall-text" id="fallOfWickets">No wickets yet</div>
 <div class="section-title">THIS OVER</div><div class="recent" id="recent" style="padding:0 16px 16px"><span class="muted">No balls yet</span></div>
 </section>
-<section id="commentaryPanel" role="tabpanel" aria-labelledby="commentaryTab" class="card score-section" style="margin-top:0;border-radius:0 0 16px 16px" hidden>
+<section id="commentaryPanel" class="match-tab-panel" style="margin-top:0;border-radius:0 0 16px 16px" hidden>
 <div class="section-title">COMMENTARY</div>
 <div class="commentary-row" style="background:#f7fafb"><b>📢 HURLUNG PREMIER LEAGUE – SEASON 4</b><br><br>
 🏏 <b>Auction Date:</b> 20 December 2026<br>
@@ -118,9 +191,10 @@ button{font:inherit}
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://exobjeussvqsxiwagvbe.supabase.co','sb_publishable_CXSFmpSNjDR4a8X5M2geBA_znLwdE5C');
 const el=id=>document.getElementById(id);
-const tabs=[['scorecardTab','scorecardPanel'],['commentaryTab','commentaryPanel']];
-function showTab(active){tabs.forEach(([tabId,panelId])=>{const selected=tabId===active;el(tabId).classList.toggle('active',selected);el(tabId).setAttribute('aria-selected',String(selected));el(panelId).hidden=!selected;});}
-tabs.forEach(([tabId])=>el(tabId).addEventListener('click',()=>showTab(tabId)));
+const tabButtons=[...document.querySelectorAll('.score-tab[data-panel]')];
+const tabPanels=['infoPanel','livePanel','scorecardPanel','squadsPanel','oversPanel','graphsPanel','commentaryPanel'];
+function showTab(panel){tabButtons.forEach(b=>b.classList.toggle('active',b.dataset.panel===panel));tabPanels.forEach(id=>{const p=el(id);if(p)p.classList.toggle('active',id===panel)});}
+tabButtons.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.panel)));
 const safe=(v,f='')=>v===undefined||v===null?f:String(v);
 const esc=v=>safe(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(d,updatedAt){
@@ -150,6 +224,13 @@ el('bowlers').innerHTML=bowling.length?'<table class="score-table"><thead><tr><t
 const fow=d.fallOfWickets||d.fow||[];el('fallOfWickets').textContent=Array.isArray(fow)?(fow.length?fow.map(x=>typeof x==='string'?x:(safe(x.score)+' ('+safe(x.player)+' '+safe(x.over)+' ov)')).join(' · '):'No wickets yet'):safe(fow,'No wickets yet');
 el('recent').innerHTML=d.thisOver&&d.thisOver.length?d.thisOver.map(b=>'<span class="ball '+(String(b)==='W'?'wicket':(['4','6'].includes(String(b))?'boundary':''))+'">'+esc(b)+'</span>').join(''):'<span class="muted">No balls yet</span>';
 const comm=d.commentary||[];el('commentary').innerHTML=comm.length?comm.slice().reverse().map(x=>'<div class="commentary-row"><b>'+esc(x.over||x.ball||'')+'</b> · '+esc(x.text||x.description||x)+'</div>').join(''):'<div class="empty">No commentary yet</div>';
+
+el('infoMatch').textContent=safe(d.match,'Star King vs Champion Challengers');el('infoVenue').textContent=safe(d.venue,'Hurlung Cricket Ground');el('infoToss').textContent=safe(d.toss,'To be updated');el('infoStatus').textContent=safe(d.status,'Upcoming');el('infoResult').textContent=safe(d.result,'Not started');
+el('tabRunRate').textContent=safe(d.runRate??d.currentRunRate,'—');el('tabReqRate').textContent=safe(d.requiredRunRate??d.rrr,'—');el('tabTarget').textContent=safe(d.target,'—');el('tabPartnership').textContent=safe(d.partnership,'—');el('tabStriker').textContent=safe(d.striker||striker?.name,'—');el('tabNonStriker').textContent=safe(d.nonStriker||nonStriker?.name,'—');el('tabBowler').textContent=safe(d.currentBowler||activeBowler?.name,'—');el('tabInnings').textContent=safe(d.innings||d.inningsNumber,'—');
+const squads=d.squads||{};const squadHtml=list=>Array.isArray(list)&&list.length?'<ol>'+list.map(x=>'<li>'+esc(typeof x==='string'?x:x.name||'')+'</li>').join('')+'</ol>':'<div class="empty">Playing XI will appear when confirmed.</div>';el('squadA').innerHTML=squadHtml(squads.starKing||squads.teamA||d.squadA);el('squadB').innerHTML=squadHtml(squads.opponent||squads.teamB||d.squadB);
+const oversData=d.overSummaries||d.oversSummary||[];el('overSummary').innerHTML=Array.isArray(oversData)&&oversData.length?oversData.map((o,i)=>'<div class="info-row"><span>Over '+esc(o.over??(i+1))+'</span><b>'+esc(o.runs??'—')+' runs · '+esc(o.wickets??0)+' wickets</b></div>').join(''):'<div class="empty">Over summaries will appear as scoring updates are recorded.</div>';
+const wp=Number(d.starKingWinProbability??d.winProbabilityA??d.winProbability?.starKing);if(Number.isFinite(wp)&&wp>=0&&wp<=100){el('winProbText').textContent='Star King '+wp+'% · Champion Challengers '+(100-wp)+'%';el('winProbBar').style.width=wp+'%'}else{el('winProbText').textContent='Winning percentage is not available until verified probability data is supplied.';el('winProbBar').style.width='0%'}
+const runData=Array.isArray(d.runProgression)?d.runProgression:[];const canvas=el('runsGraph'),ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#e8edef';ctx.lineWidth=1;for(let y=25;y<180;y+=38){ctx.beginPath();ctx.moveTo(25,y);ctx.lineTo(875,y);ctx.stroke()}if(runData.length){const vals=runData.map(x=>Number(x.runs??x.total??x));const max=Math.max(1,...vals);ctx.strokeStyle='#078b72';ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{const x=25+i*850/Math.max(1,vals.length-1),y=165-v/max*135;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
 el('updated').textContent='Updated: '+(updatedAt?new Date(updatedAt).toLocaleString():'Waiting for score feed…');
 }
 async function load(){const {data,error}=await supabase.from('live_score').select('score,updated_at').eq('id',1).single();if(error){el('updated').textContent='Connecting to live score…';return}render(data.score||{},data.updated_at)}
