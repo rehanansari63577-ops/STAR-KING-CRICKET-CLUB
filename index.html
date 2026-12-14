@@ -133,6 +133,20 @@ footer strong{color:var(--gold)}
 /* Circular club crest on the main website */
 .brand-mark{border-radius:50%;object-fit:contain;border:2px solid #f6c85f;background:#101a2b;padding:4px;box-shadow:0 0 0 4px #f6c85f18,0 8px 22px #0007}
 .crest img{border-radius:50%;border:2px solid #f6c85f;background:radial-gradient(circle,#203b60,#0b1424);padding:8px;object-fit:contain;box-shadow:0 0 0 5px #f6c85f18,0 12px 28px #0007}
+/* Cricbuzz-inspired portal home */
+:root{--pg:#078b72;--pi:#17232d;--pm:#687780}
+body{background:#eef1f2;color:var(--pi);font-family:Arial,Helvetica,sans-serif}
+.nav{background:var(--pg);border:0}.nav-inner{min-height:58px}.brand,.brand span:last-child{color:#fff!important}.brand-mark{width:38px;height:38px;background:#fff;padding:2px;border:1px solid #ffffff88;box-shadow:none}.nav-links{color:#fff;font-size:12px;gap:18px}.nav-links a:hover{color:#e4f6a7}.live-nav{color:#fff!important;background:#ffffff18!important;border-color:#ffffff88!important}
+.portal{width:min(1180px,calc(100% - 32px));margin:auto}
+.p-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:14px 0}
+.p-tile,.p-panel,.p-mini{background:#fff;border:1px solid #dfe5e8;border-radius:4px}
+.p-tile{padding:13px 15px;min-height:96px}.p-k{font-size:10px;color:#788890;font-weight:800;margin-bottom:8px}.p-score{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800}.p-score b{white-space:nowrap}.p-note{font-size:11px;color:var(--pg);margin-top:7px}
+.p-banner{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-bottom:14px}.p-feature{padding:22px;min-height:155px;background:linear-gradient(120deg,#075e52,#0a987a);color:white;display:flex;flex-direction:column;justify-content:center;border-radius:4px}.p-feature small{color:#c7f2df;font-weight:900;letter-spacing:1.5px}.p-feature h2{font-size:clamp(24px,4vw,36px);line-height:1.12;color:#fff;margin:8px 0}.p-feature p{font-size:13px;color:#e1f5ee;margin:0}.p-feature a{align-self:flex-start;margin-top:13px;background:#fff;color:#08745f;padding:9px 14px;border-radius:4px;font-weight:900;font-size:12px}.p-side{display:grid;gap:10px}.p-mini{padding:16px}.p-mini b{font-size:14px}.p-mini span{display:block;color:#6c7c84;font-size:12px;margin-top:4px}
+.p-quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #dfe5e8;padding:12px 15px;margin-bottom:14px}.p-quick strong{font-size:16px;margin-right:8px}.p-quick a{padding:9px 12px;background:#f0f3f4;border:1px solid #e3e9eb;border-radius:4px;font-size:12px;font-weight:800}.p-quick a:hover{background:#e0f2ed;color:#08745f}
+.p-columns{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:12px;margin-bottom:24px}.p-panel{padding:16px;min-width:0}.p-panel h3{font-size:15px;color:var(--pg);margin:0 0 12px}.p-news{padding:10px 0;border-top:1px solid #e9edef;font-size:13px;font-weight:700}.p-news small{display:block;color:#89979d;font-size:10px;font-weight:400;margin-top:3px}.p-story{min-height:205px;padding:18px;border-radius:4px;background:linear-gradient(0deg,#071b1bdf,#071b1b20),linear-gradient(135deg,#176c60,#8bb7a7);display:flex;flex-direction:column;justify-content:flex-end;color:white}.p-story small{color:#d1f0e4;font-weight:900}.p-story b{font-size:22px;line-height:1.2;margin:8px 0}.p-story span{font-size:12px;color:#e3f2ed}.p-video{min-height:205px;display:grid;place-items:center;text-align:center;padding:16px;background:linear-gradient(135deg,#1d3551,#0b1728);color:white}.p-play{width:46px;height:46px;border:2px solid white;border-radius:50%;display:grid;place-items:center;margin:auto auto 10px}.p-video small{display:block;color:#bdcbd8;margin-top:5px}
+body section:not(.hero){color:var(--pi)}body .about-band,body .hpl-history{background:#fff;border-color:#dfe5e8}body .section-head p,body .card p,body .stat span{color:#687780}body .card{background:#fff;border-color:#dfe5e8;box-shadow:0 3px 12px #152a350c}body .card h3,body .people h3{color:#20313a}body .hpl-year{color:#1b2a33}body .auction-section{background:#e9eff0}body .auction-box{background:linear-gradient(135deg,#075e52,#0a9277);border-color:#08745f}body .auction-box p{color:#e1f5ee}body .auction-box h3{color:#fff}body footer{background:#12232b;color:#c1cdd2;border-color:#263c44}
+@media(max-width:800px){.p-strip{grid-template-columns:1fr 1fr}.p-banner{grid-template-columns:1fr}.p-columns{grid-template-columns:1fr 1fr}.p-columns .p-panel:first-child{grid-column:1/-1}}
+@media(max-width:540px){.portal{width:calc(100% - 22px)}.p-strip,.p-columns{grid-template-columns:1fr}.p-columns .p-panel:first-child{grid-column:auto}.p-quick strong{width:100%}.nav-links{background:#08745f}}
 </style>
 </head>
 <body>
@@ -148,21 +162,17 @@ footer strong{color:var(--gold)}
 </header>
 
 <main>
-<section class="hero" id="home">
- <div class="hero-grid"></div>
- <div>
-  <div class="crest"><img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"></div>
-  <div class="kicker">The spirit • The pride • The game</div>
-  <h1>STAR KING<span>CRICKET CLUB HURLUNG</span></h1>
-  <p class="hero-copy">One team. One dream. One royal passion for cricket. Welcome to the official home of Star King Cricket Club Hurlung.</p>
-  <div class="actions">
-   <a class="btn btn-primary" href="./live-score/">🏏 LIVE SCORE</a>
-   <a class="btn btn-ghost" href="#auction">🏆 AUCTION DETAILS</a>
-   <a class="btn btn-ghost" href="#management">MEET OUR LEADERS</a>
-  </div>
-  <div class="hero-note">Play with pride · Play as one</div>
- </div>
+<div class="portal">
+<section class="p-strip" aria-label="Cricket quick updates">
+<article class="p-tile"><div class="p-k">STAR KING CRICKET CLUB · MATCH CENTRE</div><div class="p-score"><span>Star King</span><b>LIVE SCORE</b></div><div class="p-note">Ball-by-ball scorecard and commentary</div></article>
+<article class="p-tile"><div class="p-k">HURLUNG PREMIER LEAGUE</div><div class="p-score"><span>HPL Season 4</span><b>2026</b></div><div class="p-note">Auction · Fixtures · Tournament updates</div></article>
+<article class="p-tile"><div class="p-k">UPCOMING CRICKET</div><div class="p-score"><span>Match season begins</span><b>28 DEC</b></div><div class="p-note">Grand Final scheduled for 30 December 2026</div></article>
 </section>
+<section class="p-banner"><div class="p-feature"><small>OFFICIAL CLUB WEBSITE</small><h2>Star King Cricket Club Hurlung</h2><p>Follow match scores, HPL news and team announcements in one place.</p><a href="./live-score/">OPEN LIVE SCORE →</a></div><div class="p-side"><div class="p-mini"><b>🏆 HPL SEASON 4 · 2026</b><span>Auction: 20 December · Matches: 28 December</span></div><div class="p-mini"><b>📣 GRAND FINAL</b><span>30 December 2026 · Tournament updates</span></div></div></section>
+<div class="p-quick"><strong>Quick Access</strong><a href="./live-score/">🏏 Live Score</a><a href="#hpl-history">🏆 HPL History</a><a href="#auction">📅 HPL Schedule</a><a href="#management">👥 Team Management</a></div>
+<section class="p-columns"><article class="p-panel"><h3>LATEST UPDATES</h3><div class="p-news">HPL Season 4 auction announcement<small>20 December 2026</small></div><div class="p-news">HPL Season 4 matches begin<small>28 December 2026</small></div><div class="p-news">Grand Final day<small>30 December 2026</small></div></article><article class="p-panel"><h3>FEATURED STORY</h3><div class="p-story"><small>STAR KING · HPL HISTORY</small><b>One Team. One Dream. One Royal Passion for Cricket.</b><span>Explore the club journey and HPL memories.</span></div></article><article class="p-panel"><h3>FEATURED MEDIA</h3><div class="p-video"><div><div class="p-play">▶</div><b>Star King Cricket Highlights</b><small>Team videos and match highlights will appear here.</small></div></div></article></section>
+</div>
+
 
 <div class="about-band">
  <div class="wrap stats">
