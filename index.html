@@ -118,16 +118,21 @@ footer strong{color:var(--gold)}
 .hpl-card p{font-size:13px;color:var(--muted)}
 .hpl-winner{background:linear-gradient(145deg,#3a2d12,#172238);border-color:#f6c85f99;box-shadow:0 15px 45px #f6c85f18}
 
+
+/* Star King official crest and live-score entry */
+.brand-mark{width:42px;height:42px;object-fit:contain;border-radius:50%;border:1px solid #f6c85f88;background:#101a2b;padding:3px;display:block}
+.crest{padding:10px;overflow:hidden}.crest img{width:100%;height:100%;object-fit:contain;border-radius:22px;display:block}
+.live-nav{color:var(--gold)!important;border:1px solid #f6c85f77;padding:8px 12px;border-radius:9px;background:#f6c85f0d}
 </style>
 </head>
 <body>
 <header class="nav">
  <div class="wrap nav-inner">
-  <a class="brand" href="#home" aria-label="Star King Cricket Club home"><span class="brand-mark">🏏</span><span>STAR KING HURLUNG</span></a>
+  <a class="brand" href="#home" aria-label="Star King Cricket Club home"><img class="brand-mark" src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"><span>STAR KING HURLUNG</span></a>
   <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
   <nav class="nav-links" id="navLinks" aria-label="Main navigation">
    <!-- HPL History navigation -->
-   <a href="#about">ABOUT</a><a href="#management">MANAGEMENT</a><a href="#hpl-history">HPL HISTORY</a><a href="#hpl-final-2025">HPL FINAL 2025</a><a href="#auction">HPL SEASON 4</a><a href="#players">PLAYERS</a><a href="#gallery">GALLERY</a>
+   <a href="#about">ABOUT</a><a href="#management">MANAGEMENT</a><a href="#hpl-history">HPL HISTORY</a><a href="#hpl-final-2025">HPL FINAL 2025</a><a href="#auction">HPL SEASON 4</a><a href="#players">PLAYERS</a><a href="#gallery">GALLERY</a><a href="./live-score/" class="live-nav">LIVE SCORE</a>
   </nav>
  </div>
 </header>
@@ -136,12 +141,13 @@ footer strong{color:var(--gold)}
 <section class="hero" id="home">
  <div class="hero-grid"></div>
  <div>
-  <div class="crest">🏏</div>
+  <div class="crest"><img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"></div>
   <div class="kicker">The spirit • The pride • The game</div>
   <h1>STAR KING<span>CRICKET CLUB HURLUNG</span></h1>
   <p class="hero-copy">One team. One dream. One royal passion for cricket. Welcome to the official home of Star King Cricket Club Hurlung.</p>
   <div class="actions">
-   <a class="btn btn-primary" href="#auction">🏆 AUCTION DETAILS</a>
+   <a class="btn btn-primary" href="./live-score/">🏏 LIVE SCORE</a>
+   <a class="btn btn-ghost" href="#auction">🏆 AUCTION DETAILS</a>
    <a class="btn btn-ghost" href="#management">MEET OUR LEADERS</a>
   </div>
   <div class="hero-note">Play with pride · Play as one</div>
