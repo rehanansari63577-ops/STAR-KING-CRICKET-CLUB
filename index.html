@@ -147,6 +147,34 @@ body{background:#eef1f2;color:var(--pi);font-family:Arial,Helvetica,sans-serif}
 body section:not(.hero){color:var(--pi)}body .about-band,body .hpl-history{background:#fff;border-color:#dfe5e8}body .section-head p,body .card p,body .stat span{color:#687780}body .card{background:#fff;border-color:#dfe5e8;box-shadow:0 3px 12px #152a350c}body .card h3,body .people h3{color:#20313a}body .hpl-year{color:#1b2a33}body .auction-section{background:#e9eff0}body .auction-box{background:linear-gradient(135deg,#075e52,#0a9277);border-color:#08745f}body .auction-box p{color:#e1f5ee}body .auction-box h3{color:#fff}body footer{background:#12232b;color:#c1cdd2;border-color:#263c44}
 @media(max-width:800px){.p-strip{grid-template-columns:1fr 1fr}.p-banner{grid-template-columns:1fr}.p-columns{grid-template-columns:1fr 1fr}.p-columns .p-panel:first-child{grid-column:1/-1}}
 @media(max-width:540px){.portal{width:calc(100% - 22px)}.p-strip,.p-columns{grid-template-columns:1fr}.p-columns .p-panel:first-child{grid-column:auto}.p-quick strong{width:100%}.nav-links{background:#08745f}}
+
+/* Clean, light international cricket match centre */
+.p-liveboard{display:grid;grid-template-columns:1.15fr 1.15fr .8fr;gap:12px;margin:0 0 14px}
+.p-matchcard,.p-probcard,.p-formcard{min-width:0;background:#fff;border:1px solid #dce3e6;border-radius:5px;box-shadow:0 1px 3px #10232b0b;color:#26343b}
+.p-cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid #edf0f1;font-size:10px;font-weight:900;letter-spacing:1.1px;color:#64747b}
+.p-livepill{color:#078b72;background:#e8f6f1;border-radius:3px;padding:4px 7px;font-size:9px}
+.p-matchbody{padding:13px 15px}
+.p-teamrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f2f3;font-size:13px}
+.p-teamrow:last-child{border-bottom:0}
+.p-teamrow strong{font-size:17px;color:#26343b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.p-teamname{display:flex;align-items:center;gap:8px;font-weight:800}
+.p-teamlogo{width:25px;height:25px;object-fit:contain;border-radius:50%;background:#f3f5f5}
+.p-matchfoot{padding:9px 15px;background:#f7f9f9;color:#738087;font-size:10px}
+.p-probbody{padding:13px 15px}
+.p-probtitle{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;font-weight:800;color:#45555c}
+.p-probbar{display:flex;overflow:hidden;height:10px;margin:10px 0 7px;border-radius:10px;background:#e8edef}
+.p-probsk{background:#078b72;width:50%;transition:width .35s}
+.p-probopp{background:#9aa8af;flex:1;transition:width .35s}
+.p-problegend{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#65747a}
+.p-graph{width:100%;height:72px;display:block;margin-top:9px}
+.p-graph text{font:9px Arial;fill:#8b989e}
+.p-formbody{padding:13px 15px}
+.p-formitem{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #eef1f2;font-size:11px;color:#64747b}
+.p-formitem:last-child{border-bottom:0}
+.p-formitem b{color:#25343a}
+.p-matchstatus{font-size:11px;color:#078b72;font-weight:800;margin-top:8px}
+@media(max-width:850px){.p-liveboard{grid-template-columns:1fr 1fr}.p-formcard{grid-column:1/-1}}
+@media(max-width:540px){.p-liveboard{grid-template-columns:1fr}.p-formcard{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -167,6 +195,39 @@ body section:not(.hero){color:var(--pi)}body .about-band,body .hpl-history{backg
 <article class="p-tile"><div class="p-k">STAR KING CRICKET CLUB · MATCH CENTRE</div><div class="p-score"><span>Star King</span><b>LIVE SCORE</b></div><div class="p-note">Ball-by-ball scorecard and commentary</div></article>
 <article class="p-tile"><div class="p-k">HURLUNG PREMIER LEAGUE</div><div class="p-score"><span>HPL Season 4</span><b>2026</b></div><div class="p-note">Auction · Fixtures · Tournament updates</div></article>
 <article class="p-tile"><div class="p-k">UPCOMING CRICKET</div><div class="p-score"><span>Match season begins</span><b>28 DEC</b></div><div class="p-note">Grand Final scheduled for 30 December 2026</div></article>
+</section>
+<section class="p-liveboard" aria-label="Live cricket match centre">
+ <article class="p-matchcard">
+  <div class="p-cardhead"><span>STAR KING · MATCH CENTRE</span><span class="p-livepill" id="homeMatchPill">UPCOMING</span></div>
+  <div class="p-matchbody">
+   <div class="p-teamrow"><span class="p-teamname"><img class="p-teamlogo" src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="">Star King</span><strong id="homeScoreA">—</strong></div>
+   <div class="p-teamrow"><span class="p-teamname">Champion Challengers</span><strong id="homeScoreB">—</strong></div>
+   <div class="p-matchstatus" id="homeMatchStatus">HPL Season 4 · Match updates appear here</div>
+  </div>
+  <div class="p-matchfoot" id="homeMatchMeta">Ball-by-ball score · Live commentary · Scorecard</div>
+ </article>
+ <article class="p-probcard">
+  <div class="p-cardhead"><span>WIN PROBABILITY</span><span id="probLabel">LIVE MODEL</span></div>
+  <div class="p-probbody">
+   <div class="p-probtitle"><span>Star King</span><b id="probA">—</b></div>
+   <div class="p-probbar"><div class="p-probsk" id="probBarA" style="width:0%"></div><div class="p-probopp" id="probBarB" style="width:0%"></div></div>
+   <div class="p-problegend"><span id="probB">Opponent —</span><span id="probNote">Waiting for match data</span></div>
+   <svg class="p-graph" viewBox="0 0 320 72" role="img" aria-label="Win probability trend graph">
+    <path d="M8 12H312 M8 36H312 M8 60H312" stroke="#e8edef" stroke-width="1" fill="none"/>
+    <path id="probTrend" d="M8 36 L312 36" stroke="#078b72" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <text x="8" y="70">START</text><text x="280" y="70">NOW</text>
+   </svg>
+  </div>
+ </article>
+ <article class="p-formcard">
+  <div class="p-cardhead"><span>TEAM SNAPSHOT</span><span>HPL</span></div>
+  <div class="p-formbody">
+   <div class="p-formitem"><span>Season 1 · 2023</span><b>Last Place</b></div>
+   <div class="p-formitem"><span>Season 2 · 2024</span><b>Runner-up</b></div>
+   <div class="p-formitem"><span>Season 3 · 2025</span><b>Champions 🏆</b></div>
+   <div class="p-formitem"><span>Season 4 · 2026</span><b>Upcoming</b></div>
+  </div>
+ </article>
 </section>
 <section class="p-banner"><div class="p-feature"><small>OFFICIAL CLUB WEBSITE</small><h2>Star King Cricket Club Hurlung</h2><p>Follow match scores, HPL news and team announcements in one place.</p><a href="./live-score/">OPEN LIVE SCORE →</a></div><div class="p-side"><div class="p-mini"><b>🏆 HPL SEASON 4 · 2026</b><span>Auction: 20 December · Matches: 28 December</span></div><div class="p-mini"><b>📣 GRAND FINAL</b><span>30 December 2026 · Tournament updates</span></div></div></section>
 <div class="p-quick"><strong>Quick Access</strong><a href="./live-score/">🏏 Live Score</a><a href="#hpl-history">🏆 HPL History</a><a href="#auction">📅 HPL Schedule</a><a href="#management">👥 Team Management</a></div>
@@ -350,5 +411,41 @@ const observer=new IntersectionObserver(entries=>{
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
-</body>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const homeDb=createClient('https://exobjeussvqsxiwagvbe.supabase.co','sb_publishable_CXSFmpSNjDR4a8X5M2geBA_znLwdE5C');
+const homeEl=id=>document.getElementById(id);
+function updateHomeMatch(score={},updatedAt=null){
+ const a=String(score.scoreA??'—'),b=String(score.scoreB??'—');
+ homeEl('homeScoreA').textContent=a;homeEl('homeScoreB').textContent=b;
+ const live=String(score.status||'').toLowerCase().includes('live')||String(score.result||'').toLowerCase().includes('progress')||score.innings;
+ homeEl('homeMatchPill').textContent=live?'LIVE':'UPCOMING';
+ homeEl('homeMatchStatus').textContent=score.result||score.match||'HPL Season 4 · Match updates appear here';
+ homeEl('homeMatchMeta').textContent=(score.oversA||'0.0 overs')+' · '+(updatedAt?'Updated '+new Date(updatedAt).toLocaleTimeString():'Live score and commentary');
+ const pa=Number(score.starKingWinProbability??score.winProbability?.starKing??score.winProbabilityA);
+ const pb=Number(score.opponentWinProbability??score.winProbability?.opponent??score.winProbabilityB);
+ if(Number.isFinite(pa)&&Number.isFinite(pb)&&pa>=0&&pb>=0&&pa+pb>0){
+  const total=pa+pb,ap=Math.round(pa/total*100),bp=100-ap;
+  homeEl('probA').textContent=ap+'%';homeEl('probB').textContent='Opponent '+bp+'%';
+  homeEl('probBarA').style.width=ap+'%';homeEl('probBarB').style.width=bp+'%';
+  homeEl('probNote').textContent='Updated live';homeEl('probLabel').textContent='LIVE';
+  const trend=score.winProbabilityTrend;
+  if(Array.isArray(trend)&&trend.length>1){
+   const pts=trend.map((v,i)=>[8+i*304/(trend.length-1),60-Math.max(0,Math.min(100,Number(v)))*.48]);
+   homeEl('probTrend').setAttribute('d',pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '));
+  }
+ }else{
+  homeEl('probA').textContent='—';homeEl('probB').textContent='Opponent —';
+  homeEl('probBarA').style.width='0%';homeEl('probBarB').style.width='0%';
+  homeEl('probNote').textContent='Available during live match';homeEl('probLabel').textContent='PRE-MATCH';
+  homeEl('probTrend').setAttribute('d','M8 36 L312 36');
+ }
+}
+async function loadHomeScore(){
+ const {data,error}=await homeDb.from('live_score').select('score,updated_at').eq('id',1).maybeSingle();
+ if(!error&&data)updateHomeMatch(data.score||{},data.updated_at);
+}
+loadHomeScore();
+homeDb.channel('homepage-live-score').on('postgres_changes',{event:'UPDATE',schema:'public',table:'live_score',filter:'id=eq.1'},p=>updateHomeMatch(p.new.score||{},p.new.updated_at)).subscribe();
+</script></body>
 </html>
