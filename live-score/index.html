@@ -37,6 +37,21 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b3456 0%,#080d18 58%,#070b14
 .brand-mark{width:68px;height:68px;border-radius:50%;object-fit:contain;padding:5px;background:radial-gradient(circle,#203b60 0%,#0b1424 72%);border:2px solid #f6c85f;box-shadow:0 0 0 4px #f6c85f18,0 8px 22px #0007}
 .team-logo{width:58px;height:58px;border-radius:50%;object-fit:contain;padding:5px;border:1.5px solid #f6c85f88;background:#101a2b}
 @media(max-width:620px){.brand-mark{width:58px;height:58px}.team-logo{width:50px;height:50px}}
+
+/* International-style broadcast match centre */
+.match-extras{margin-top:16px;border:1px solid #f6c85f40;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#14223a,#0b1422);box-shadow:0 12px 28px #0003}
+.extras-heading{display:flex;justify-content:space-between;gap:12px;padding:13px 17px;background:#f6c85f12;border-bottom:1px solid #f6c85f25;color:#f6c85f;font-size:10px;font-weight:950;letter-spacing:1.7px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #ffffff16}
+.metric{padding:16px 10px;text-align:center;border-right:1px solid #ffffff12}.metric:last-child{border:0}
+.metric small,.live-player small,.match-info small{display:block;color:#aab6ca;font-size:9px;font-weight:900;letter-spacing:1.3px;margin-bottom:7px}
+.metric strong{font-size:clamp(19px,3vw,26px);color:#f6c85f;font-variant-numeric:tabular-nums}
+.players-live{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff16}
+.live-player{background:#101a2b;padding:15px 16px;min-width:0}
+.live-player strong{display:block;color:#fff;font-size:14px;overflow-wrap:anywhere}.live-player span{display:block;color:#aab6ca;font-size:11px;margin-top:5px}
+.match-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:15px 17px;background:#0c1524}
+.match-info b{display:block;color:#edf2fa;font-size:12px;line-height:1.5}
+#commentaryPanel .commentary-row[style]{background:#172943!important;color:#e7edf7}
+@media(max-width:520px){.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #ffffff12}.players-live{grid-template-columns:1fr}.live-player{padding:12px 16px}.match-info{grid-template-columns:1fr 1fr}.match-info>div:first-child{grid-column:1/-1}}
 </style></head><body><main class="wrap">
 <header class="head"><div class="brand-wrap"><img class="brand-mark" src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"><div class="brand">STAR KING<small>CRICKET CLUB · HURLUNG</small></div></div><div class="live"><span class="dot"></span>LIVE SCORE</div></header>
 <section class="management" aria-label="Club management">
@@ -47,6 +62,21 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b3456 0%,#080d18 58%,#070b14
 <section class="card"><div class="eyebrow" id="matchStatus">MATCH CENTRE</div><div class="match" id="matchTitle">Match not started</div>
 <div class="scoreline"><div><div class="team-line"><img class="team-logo" id="teamALogo" alt="Star King logo" hidden><div class="team" id="teamA">Star King</div></div><div class="overs" id="oversA">0.0 overs</div></div><div class="score" id="scoreA">0/0</div></div>
 <div class="scoreline"><div><div class="team-line"><img class="team-logo" id="teamBLogo" alt="Opponent logo" hidden><div class="team" id="teamB">Opponent</div></div><div class="overs" id="oversB">Yet to bat</div></div><div class="score" id="scoreB">—</div></div><div class="status" id="result">Waiting for match update…</div></section>
+<section class="match-extras">
+<div class="extras-heading"><span>LIVE MATCH CENTRE</span><span id="formatLabel">CRICKET · LIVE</span></div>
+<div class="metrics" id="matchMetrics">
+<div class="metric"><small>RUN RATE</small><strong id="runRate">—</strong></div>
+<div class="metric"><small>REQUIRED RATE</small><strong id="requiredRate">—</strong></div>
+<div class="metric"><small>TARGET</small><strong id="target">—</strong></div>
+<div class="metric"><small>PARTNERSHIP</small><strong id="partnership">—</strong></div>
+</div>
+<div class="players-live">
+<div class="live-player"><small>STRIKER</small><strong id="liveStriker">—</strong><span id="liveStrikerStats">Waiting for score</span></div>
+<div class="live-player"><small>NON-STRIKER</small><strong id="liveNonStriker">—</strong><span id="liveNonStrikerStats">Waiting for score</span></div>
+<div class="live-player"><small>NOW BOWLING</small><strong id="liveBowler">—</strong><span id="liveBowlerStats">Waiting for score</span></div>
+</div>
+<div class="match-info"><div><small>VENUE</small><b id="venue">Hurlung Cricket Ground</b></div><div><small>TOSS</small><b id="toss">—</b></div><div><small>INNINGS</small><b id="inningsInfo">—</b></div></div>
+</section>
 <nav class="score-tabs" role="tablist" aria-label="Match details"><button type="button" class="score-tab active" id="scorecardTab" role="tab" aria-selected="true" aria-controls="scorecardPanel">SCORECARD</button><button type="button" class="score-tab" id="commentaryTab" role="tab" aria-selected="false" aria-controls="commentaryPanel">COMMENTARY</button></nav>
 <section id="scorecardPanel" role="tabpanel" aria-labelledby="scorecardTab" class="card score-section" style="margin-top:0;border-radius:0 0 16px 16px"><div class="innings-head"><span id="inningsName">Batting</span><span id="inningsTotal">—</span></div>
 <div class="section-title">BATTING</div><div id="batters"><div class="empty">No batting details yet</div></div>
@@ -78,6 +108,22 @@ function render(d,updatedAt){
 el('matchStatus').textContent=safe(d.status,'MATCH CENTRE').toUpperCase();el('matchTitle').textContent=safe(d.match,'Match not started');el('teamA').textContent=safe(d.teamA,'Star King');el('teamB').textContent=safe(d.teamB,'Opponent');
 const logoFor=name=>{const n=safe(name).toLowerCase();if(n.includes('star king'))return 'https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png';if(n.includes('champion challenger'))return 'https://res.cloudinary.com/dutwp28pe/image/upload/v1766070514/champion_challangers_divwyy.png';return ''};[['teamALogo',d.teamA],['teamBLogo',d.teamB]].forEach(([id,name])=>{const img=el(id),src=logoFor(name);img.hidden=!src;if(src)img.src=src;else img.removeAttribute('src')});el('scoreA').textContent=safe(d.scoreA,'0/0');el('scoreB').textContent=safe(d.scoreB,'—');el('oversA').textContent=safe(d.oversA,'0.0 overs');el('oversB').textContent=safe(d.oversB,'Yet to bat');el('result').textContent=safe(d.result,'Match in progress');
 const batting=d.batters||[],bowling=d.bowlers||[];
+el('formatLabel').textContent=safe(d.format||d.matchType,'CRICKET · LIVE').toUpperCase();
+el('runRate').textContent=safe(d.runRate??d.currentRunRate,'—');
+el('requiredRate').textContent=safe(d.requiredRunRate??d.rrr,'—');
+el('target').textContent=safe(d.target,'—');
+el('partnership').textContent=safe(d.partnership,'—');
+const striker=batting.find(p=>p.striker),nonStriker=batting.find(p=>p.nonStriker);
+el('liveStriker').textContent=safe(d.striker||striker?.name,'—');
+el('liveStrikerStats').textContent=striker?(Number(striker.runs||0)+'* ('+Number(striker.balls||0)+' balls)'):'—';
+el('liveNonStriker').textContent=safe(d.nonStriker||nonStriker?.name,'—');
+el('liveNonStrikerStats').textContent=nonStriker?(Number(nonStriker.runs||0)+'* ('+Number(nonStriker.balls||0)+' balls)'):'—';
+const activeBowler=bowling.find(p=>p.current||p.active)||bowling[bowling.length-1];
+el('liveBowler').textContent=safe(d.currentBowler||activeBowler?.name,'—');
+el('liveBowlerStats').textContent=activeBowler?(safe(activeBowler.overs,'0.0')+' ov · '+Number(activeBowler.wickets||0)+' W · '+Number(activeBowler.runs||0)+' R'):'—';
+el('venue').textContent=safe(d.venue,'Hurlung Cricket Ground');
+el('toss').textContent=safe(d.toss,'—');
+el('inningsInfo').textContent=safe(d.innings||d.inningsNumber,'—');
 el('inningsName').textContent=safe(d.battingTeam||d.teamA,'Batting');
 el('inningsTotal').textContent=safe(d.scoreA,'—')+'  ('+safe(d.oversA,'0.0 overs')+')';
 el('batters').innerHTML=batting.length?'<table class="score-table"><thead><tr><th>BATTER</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>S/R</th></tr></thead><tbody>'+batting.map(p=>'<tr><td class="player-name">'+esc(p.name||'—')+(p.striker?' <b class="strike-label">●</b>':'')+(p.dismissal?'<span class="dismissal">'+esc(p.dismissal)+'</span>':'')+'</td><td><b>'+Number(p.runs||0)+'</b></td><td>'+Number(p.balls||0)+'</td><td>'+Number(p.fours||0)+'</td><td>'+Number(p.sixes||0)+'</td><td>'+Number(p.strikeRate??(p.balls?((Number(p.runs||0)*100/Number(p.balls)).toFixed(2)):'0.00'))+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">No batting details yet</div>';
