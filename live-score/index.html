@@ -191,6 +191,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#e0f2eb 0%,#f2f5f5 52%,#eef2
 </section>
 <nav class="score-tabs" role="tablist" aria-label="Match details">
 <button type="button" class="score-tab active" data-panel="infoPanel">INFO</button>
+<button type="button" class="score-tab" data-panel="upcomingPanel">UPCOMING</button>
 <button type="button" class="score-tab" data-panel="livePanel">LIVE</button>
 <button type="button" class="score-tab" data-panel="scorecardPanel">SCORECARD</button>
 <button type="button" class="score-tab" data-panel="squadsPanel">SQUADS</button>
@@ -206,7 +207,8 @@ body{background:radial-gradient(ellipse at 50% -15%,#e0f2eb 0%,#f2f5f5 52%,#eef2
 <div class="info-row"><span>Match status</span><b id="infoStatus">Upcoming</b></div>
 <div class="info-row"><span>Result</span><b id="infoResult">Not started</b></div>
 </div></section>
-<section id="livePanel" class="match-tab-panel"><h3>Live Match Statistics</h3><div class="match-stat-grid">
+<section id="upcomingPanel" class="match-tab-panel"><h3>Upcoming Matches</h3><div class="info-grid"><div class="info-row"><span>Match</span><b>Star King vs Champion Challengers</b></div><div class="info-row"><span>Tournament</span><b>Hurlung Premier League · Season 4</b></div><div class="info-row"><span>Date</span><b>28 December 2026</b></div><div class="info-row"><span>Venue</span><b>Hurlung Cricket Ground</b></div><div class="info-row"><span>Status</span><b>Upcoming</b></div><div class="info-row"><span>Toss</span><b>To be updated</b></div></div><p class="muted">Match details and live coverage will appear here when the match begins.</p></section>
+<section id="livePanel" class="match-tab-panel><h3>Live Match Statistics</h3><div class="match-stat-grid">
 <div class="match-stat"><small>RUN RATE</small><b id="tabRunRate">—</b></div><div class="match-stat"><small>REQUIRED RATE</small><b id="tabReqRate">—</b></div><div class="match-stat"><small>TARGET</small><b id="tabTarget">—</b></div><div class="match-stat"><small>PARTNERSHIP</small><b id="tabPartnership">—</b></div>
 </div><div class="info-grid"><div class="info-row"><span>Striker</span><b id="tabStriker">—</b></div><div class="info-row"><span>Non-striker</span><b id="tabNonStriker">—</b></div><div class="info-row"><span>Current bowler</span><b id="tabBowler">—</b></div><div class="info-row"><span>Innings</span><b id="tabInnings">—</b></div></div></section>
 <section id="squadsPanel" class="match-tab-panel"><h3>Playing XI</h3><div class="info-grid"><div><h4>Star King</h4><div id="squadA" class="empty">Playing XI will appear when confirmed.</div></div><div><h4>Champion Challengers</h4><div id="squadB" class="empty">Playing XI will appear when confirmed.</div></div></div></section>
@@ -234,7 +236,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const supabase=createClient('https://exobjeussvqsxiwagvbe.supabase.co','sb_publishable_CXSFmpSNjDR4a8X5M2geBA_znLwdE5C');
 const el=id=>document.getElementById(id);
 const tabButtons=[...document.querySelectorAll('.score-tab[data-panel]')];
-const tabPanels=['infoPanel','livePanel','scorecardPanel','squadsPanel','oversPanel','graphsPanel','commentaryPanel'];
+const tabPanels=['infoPanel','upcomingPanel','livePanel','scorecardPanel','squadsPanel','oversPanel','graphsPanel','commentaryPanel'];
 function showTab(panel){tabButtons.forEach(b=>b.classList.toggle('active',b.dataset.panel===panel));tabPanels.forEach(id=>{const p=el(id);if(p)p.classList.toggle('active',id===panel)});}
 tabButtons.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.panel)));
 const safe=(v,f='')=>v===undefined||v===null?f:String(v);
