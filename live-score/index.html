@@ -164,7 +164,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#e0f2eb 0%,#f2f5f5 52%,#eef2
 .match-tab-panel{border-radius:0 0 15px 15px}
 @media(max-width:680px){.wrap{width:calc(100% - 22px);padding-top:16px}.card{border-radius:13px}.management{border-radius:12px}}
 
-</style></head><body><main class="wrap">
+body.player-list-only .wrap>*:not(#playersPanel){display:none!important}body.player-list-only #playersPanel{display:block!important;margin-top:0}body.player-list-only .wrap{padding-top:22px}</style></head><body><main class="wrap">
 <header class="head"><div class="brand-wrap"><img class="brand-mark" src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"><div class="brand">STAR KING<small>CRICKET CLUB · HURLUNG</small></div></div><div class="live"><span class="dot"></span>LIVE SCORE</div></header>
 <section class="management" aria-label="Club management">
 <div class="management-item"><span class="management-label">Owner</span><span class="management-name">Ehsan Ahmad</span></div>
@@ -244,6 +244,7 @@ const tabButtons=[...document.querySelectorAll('.score-tab[data-panel]')];
 const tabPanels=['infoPanel','upcomingPanel','livePanel','scorecardPanel','squadsPanel','playersPanel','oversPanel','graphsPanel','commentaryPanel'];
 function showTab(panel){tabButtons.forEach(b=>b.classList.toggle('active',b.dataset.panel===panel));tabPanels.forEach(id=>{const p=el(id);if(p)p.classList.toggle('active',id===panel)});}
 tabButtons.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.panel)));
+if(new URLSearchParams(window.location.search).get('view')==='players'){document.body.classList.add('player-list-only');showTab('playersPanel');}
 const safe=(v,f='')=>v===undefined||v===null?f:String(v);
 const esc=v=>safe(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ballText=b=>{if(b===null||b===undefined)return '•';if(typeof b!=='object')return String(b);return safe(b.label??b.display??b.result??(b.wicket?'W':b.runs??b.totalRuns??b.outcome),'•')};
