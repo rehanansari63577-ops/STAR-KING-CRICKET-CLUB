@@ -171,7 +171,6 @@ body{background:radial-gradient(ellipse at 50% -15%,#e0f2eb 0%,#f2f5f5 52%,#eef2
 <div class="management-item"><span class="management-label">Co-owner &amp; Management</span><span class="management-name">Sagir Ansari</span></div>
 <div class="management-item"><span class="management-label">Captain</span><span class="management-name">Upendra</span></div>
 </section>
-<section class="card" id="starKingAuction"><div class="eyebrow">HPL SEASON 4 · AUCTION</div><h2 style="margin:5px 0 4px;color:#173b35;font-size:22px">BOUGHT BY STAR KING</h2><p class="muted" style="margin:0 0 12px">Star King Auction Players</p><ol id="starKingAuctionPlayers" style="margin:0;padding-left:22px;line-height:2;font-weight:800;color:#176c5a"><li>Upendra Kumar <span class="muted">· Serial No. 84 · Captain</span></li><li>Sachin Kumar <span class="muted">· Serial No. 64 · Vice Captain</span></li></ol></section>
 <section class="card"><div class="eyebrow" id="matchStatus">MATCH CENTRE</div><div class="match" id="matchTitle">Match not started</div>
 <div class="scoreline"><div><div class="team-line"><img class="team-logo" id="teamALogo" alt="Star King logo" hidden><div class="team" id="teamA">Star King</div></div><div class="overs" id="oversA">0.0 overs</div></div><div class="score" id="scoreA">0/0</div></div>
 <div class="scoreline"><div><div class="team-line"><img class="team-logo" id="teamBLogo" alt="Opponent logo" hidden><div class="team" id="teamB">Opponent</div></div><div class="overs" id="oversB">Yet to bat</div></div><div class="score" id="scoreB">—</div></div><div class="status" id="result">Waiting for match update…</div></section>
@@ -196,6 +195,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#e0f2eb 0%,#f2f5f5 52%,#eef2
 <button type="button" class="score-tab" data-panel="livePanel">LIVE</button>
 <button type="button" class="score-tab" data-panel="scorecardPanel">SCORECARD</button>
 <button type="button" class="score-tab" data-panel="squadsPanel">SQUADS</button>
+<button type="button" class="score-tab" data-panel="playersPanel">PLAYER LIST STAR KING</button>
 <button type="button" class="score-tab" data-panel="oversPanel">OVERS</button>
 <button type="button" class="score-tab" data-panel="graphsPanel">GRAPHS</button>
 <button type="button" class="score-tab" data-panel="commentaryPanel">COMMENTARY</button>
@@ -212,6 +212,10 @@ body{background:radial-gradient(ellipse at 50% -15%,#e0f2eb 0%,#f2f5f5 52%,#eef2
 <section id="livePanel" class="match-tab-panel"><h3>Live Match Statistics</h3><div class="match-stat-grid">
 <div class="match-stat"><small>RUN RATE</small><b id="tabRunRate">—</b></div><div class="match-stat"><small>REQUIRED RATE</small><b id="tabReqRate">—</b></div><div class="match-stat"><small>TARGET</small><b id="tabTarget">—</b></div><div class="match-stat"><small>PARTNERSHIP</small><b id="tabPartnership">—</b></div>
 </div><div class="info-grid"><div class="info-row"><span>Striker</span><b id="tabStriker">—</b></div><div class="info-row"><span>Non-striker</span><b id="tabNonStriker">—</b></div><div class="info-row"><span>Current bowler</span><b id="tabBowler">—</b></div><div class="info-row"><span>Innings</span><b id="tabInnings">—</b></div></div></section>
+<section id="playersPanel" class="match-tab-panel"><h3>STAR KING · HPL SEASON 4 PLAYERS</h3><p class="muted">Players bought by Star King will appear here.</p><div class="info-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<article style="display:flex;align-items:center;gap:13px;padding:13px;border:1px solid #dce7e2;border-radius:12px;background:#f7faf8"><img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Upendra Kumar photo placeholder" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #0b9875;background:#fff"><div><b style="display:block;color:#176c5a;font-size:16px">Upendra Kumar</b><span class="muted">Captain</span></div></article>
+<article style="display:flex;align-items:center;gap:13px;padding:13px;border:1px solid #dce7e2;border-radius:12px;background:#f7faf8"><img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Sachin Kumar photo placeholder" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #0b9875;background:#fff"><div><b style="display:block;color:#176c5a;font-size:16px">Sachin Kumar</b><span class="muted">Vice Captain</span></div></article>
+</div></section>
 <section id="squadsPanel" class="match-tab-panel"><h3>Playing XI</h3><div class="info-grid"><div><h4>Star King</h4><div id="squadA" class="empty">Playing XI will appear when confirmed.</div></div><div><h4>Champion Challengers</h4><div id="squadB" class="empty">Playing XI will appear when confirmed.</div></div></div></section>
 <section id="oversPanel" class="match-tab-panel"><h3>Over-by-over Summary</h3><div id="overSummary" class="empty">Over summaries will appear as scoring updates are recorded.</div></section>
 <section id="graphsPanel" class="match-tab-panel"><h3>Match Graphs</h3><h4>Winning Percentage</h4><div id="winProbText" class="muted">Will appear when verified probability data is available.</div><div class="probability-track" style="height:12px;background:#e5eaec;border-radius:8px;overflow:hidden;margin:10px 0 18px"><div id="winProbBar" style="height:100%;width:0;background:#078b72"></div></div><h4>Run Progression</h4><canvas id="runsGraph" class="match-graph" width="900" height="190"></canvas><p class="muted">Graphs use recorded match data only.</p></section>
@@ -237,7 +241,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const supabase=createClient('https://exobjeussvqsxiwagvbe.supabase.co','sb_publishable_CXSFmpSNjDR4a8X5M2geBA_znLwdE5C');
 const el=id=>document.getElementById(id);
 const tabButtons=[...document.querySelectorAll('.score-tab[data-panel]')];
-const tabPanels=['infoPanel','upcomingPanel','livePanel','scorecardPanel','squadsPanel','oversPanel','graphsPanel','commentaryPanel'];
+const tabPanels=['infoPanel','upcomingPanel','livePanel','scorecardPanel','squadsPanel','playersPanel','oversPanel','graphsPanel','commentaryPanel'];
 function showTab(panel){tabButtons.forEach(b=>b.classList.toggle('active',b.dataset.panel===panel));tabPanels.forEach(id=>{const p=el(id);if(p)p.classList.toggle('active',id===panel)});}
 tabButtons.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.panel)));
 const safe=(v,f='')=>v===undefined||v===null?f:String(v);
