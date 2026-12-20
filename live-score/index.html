@@ -164,7 +164,18 @@ body{background:radial-gradient(ellipse at 50% -15%,#e0f2eb 0%,#f2f5f5 52%,#eef2
 .match-tab-panel{border-radius:0 0 15px 15px}
 @media(max-width:680px){.wrap{width:calc(100% - 22px);padding-top:16px}.card{border-radius:13px}.management{border-radius:12px}}
 
-body.player-list-only .wrap>*:not(#playersPanel){display:none!important}body.player-list-only #playersPanel{display:block!important;margin-top:0}body.player-list-only .wrap{padding-top:22px}</style></head><body><main class="wrap">
+body.player-list-only .wrap>*:not(#playersPanel){display:none!important}body.player-list-only #playersPanel{display:block!important;margin-top:0}body.player-list-only .wrap{padding-top:22px}
+/* HPL Season 4 Star King player gallery */
+.sk-player-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:16px}
+.sk-player-card{display:flex;align-items:center;gap:13px;min-width:0;padding:12px;border:1px solid #dce7e2;border-radius:13px;background:#f7faf8}
+.sk-player-card img{width:82px;height:82px;flex:none;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #0b9875;background:#fff}
+.sk-player-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sk-player-info b{color:#176c5a;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.sk-player-info>span:not(.sk-player-tag){color:#526762;font-size:12px}
+.sk-player-info small{color:#6d807b;font-size:10px}
+.sk-player-tag{align-self:flex-start;padding:2px 7px;border-radius:20px;background:#e5f6ed;color:#087b65;font-size:9px;font-weight:900}
+@media(max-width:480px){.sk-player-grid{grid-template-columns:1fr}.sk-player-card img{width:76px;height:76px}}
+</style></head><body><main class="wrap">
 <header class="head"><div class="brand-wrap"><img class="brand-mark" src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"><div class="brand">STAR KING<small>CRICKET CLUB · HURLUNG</small></div></div><div class="live"><span class="dot"></span>LIVE SCORE</div></header>
 <section class="management" aria-label="Club management">
 <div class="management-item"><span class="management-label">Owner</span><span class="management-name">Ehsan Ahmad</span></div>
@@ -212,9 +223,70 @@ body.player-list-only .wrap>*:not(#playersPanel){display:none!important}body.pla
 <section id="livePanel" class="match-tab-panel"><h3>Live Match Statistics</h3><div class="match-stat-grid">
 <div class="match-stat"><small>RUN RATE</small><b id="tabRunRate">—</b></div><div class="match-stat"><small>REQUIRED RATE</small><b id="tabReqRate">—</b></div><div class="match-stat"><small>TARGET</small><b id="tabTarget">—</b></div><div class="match-stat"><small>PARTNERSHIP</small><b id="tabPartnership">—</b></div>
 </div><div class="info-grid"><div class="info-row"><span>Striker</span><b id="tabStriker">—</b></div><div class="info-row"><span>Non-striker</span><b id="tabNonStriker">—</b></div><div class="info-row"><span>Current bowler</span><b id="tabBowler">—</b></div><div class="info-row"><span>Innings</span><b id="tabInnings">—</b></div></div></section>
-<section id="playersPanel" class="match-tab-panel"><h3>STAR KING · HPL SEASON 4 PLAYERS</h3><p class="muted">Players bought by Star King will appear here.</p><div class="info-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-<article style="display:flex;align-items:center;gap:13px;padding:13px;border:1px solid #dce7e2;border-radius:12px;background:#f7faf8"><img src="upendra-kumar-mahto.jpg" alt="Upendra Kumar Mahto photo" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #0b9875;background:#fff"><div><b style="display:block;color:#176c5a;font-size:16px">Upendra Kumar Mahto</b><span class="muted">Captain</span></div></article>
-<article style="display:flex;align-items:center;gap:13px;padding:13px;border:1px solid #dce7e2;border-radius:12px;background:#f7faf8"><img src="sachin-kumar-mahto.jpg" alt="Sachin Kumar Mahto photo" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #0b9875;background:#fff"><div><b style="display:block;color:#176c5a;font-size:16px">Sachin Kumar Mahto</b><span class="muted">Vice Captain</span></div></article>
+<section id="playersPanel" class="match-tab-panel">
+<h3>STAR KING · HPL SEASON 4 SQUAD</h3>
+<p class="muted">All 15 players bought by Star King at the HPL Season 4 auction.</p>
+<div class="sk-player-grid">
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796997741/hpl/players_image/mcofyii1kbh44btvsuwu.jpg" alt="Aman Ansari photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Aman Ansari</b><span>Batsman</span><small>HPL Auction Price: ₹125</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1797085662/hpl/players_image/hfqkqynbnwqifmqb6qg4.jpg" alt="Bablu Kumar Pandey photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Bablu Kumar Pandey</b><span>All Rounder</span><small>HPL Auction Price: ₹100</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1797584212/hpl/players_image/ynfxcppdjdcvotcdcbfo.jpg" alt="Bishal Ravidas photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Bishal Ravidas</b><span>Batsman</span><small>HPL Auction Price: ₹225</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796994534/hpl/players_image/pixznhuo289ifozbodek.jpg" alt="Gautam Kumar photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Gautam Kumar</b><span>All Rounder</span><small>HPL Auction Price: ₹200</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796982258/hpl/players_image/xqqybte9emttwjpst18l.jpg" alt="Manoj Kumar Mahto (Shalu) photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Manoj Kumar Mahto (Shalu)</b><span>Bowler</span><small>HPL Auction Price: ₹175</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796882356/hpl/players_image/dja4yi5ysqkp0x6mxava.jpg" alt="Manoj Kr. Mahto photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Manoj Kr. Mahto</b><span>All Rounder</span><small>HPL Auction Price: ₹1,200</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1797002358/hpl/players_image/txl1dzgszfnxe0oi0yrv.jpg" alt="Matish Kumar Patel photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Matish Kumar Patel</b><span>All Rounder</span><small>HPL Auction Price: ₹125</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1797218736/hpl/players_image/a1pyaglwfx4yxghhdcfs.jpg" alt="Mr Rahul Kumar photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Mr Rahul Kumar</b><span>Batsman</span><small>HPL Auction Price: ₹125</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1797130096/hpl/players_image/tslorhpza72nvy1oq4ef.jpg" alt="Ramesh Kumar Mahto photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Ramesh Kumar Mahto</b><span>All Rounder</span><small>HPL Auction Price: ₹150</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1797310368/hpl/players_image/pjrqzlyvtexm1fnygafw.png" alt="Sachin Kumar photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Sachin Kumar</b><span>Batsman</span><small>HPL Auction Price: ₹200</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796881496/hpl/players_image/ltzyw0mbor6gyopcnqqx.jpg" alt="Sachin Kumar Mahto photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Sachin Kumar Mahto</b><span class="sk-player-tag">Vice Captain</span><span>All Rounder</span><small>HPL Auction Price: ₹600</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1797167218/hpl/players_image/z7qarfavaf00jano9ybw.webp" alt="Sanjay Kumar photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Sanjay Kumar</b><span>All Rounder</span><small>HPL Auction Price: ₹175</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1797425361/hpl/players_image/hrnd648bkcmeotpnidhx.jpg" alt="Suraj Mahto photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Suraj Mahto</b><span>Bowler</span><small>HPL Auction Price: ₹100</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796972360/hpl/players_image/nkyvfuaiypddligxvqne.jpg" alt="TEKLAL Kumar Mahto photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>TEKLAL Kumar Mahto</b><span>All Rounder</span><small>HPL Auction Price: ₹250</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796909912/hpl/players_image/rkbjur8wfbqsouyxttnx.jpg" alt="Upendra Kumar Mahto photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Upendra Kumar Mahto</b><span class="sk-player-tag">Captain</span><span>All Rounder</span><small>HPL Auction Price: ₹900</small></div>
+</article>
 </div></section>
 <section id="squadsPanel" class="match-tab-panel"><h3>Playing XI</h3><div class="info-grid"><div><h4>Star King</h4><div id="squadA" class="empty">Playing XI will appear when confirmed.</div></div><div><h4>Champion Challengers</h4><div id="squadB" class="empty">Playing XI will appear when confirmed.</div></div></div></section>
 <section id="oversPanel" class="match-tab-panel"><h3>Over-by-over Summary</h3><div id="overSummary" class="empty">Over summaries will appear as scoring updates are recorded.</div></section>
