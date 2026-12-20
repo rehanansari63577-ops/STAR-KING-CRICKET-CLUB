@@ -226,7 +226,16 @@ body.player-list-only .wrap>*:not(#playersPanel){display:none!important}body.pla
 <section id="playersPanel" class="match-tab-panel">
 <h3>STAR KING · HPL SEASON 4 SQUAD</h3>
 <p class="muted">All 15 players bought by Star King at the HPL Season 4 auction.</p>
+<div class="sk-role-guide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0;padding:12px;border:1px solid #dce7e2;border-radius:12px;background:#f7faf8;color:#34564e;font-size:12px"><div><b>Batsman:</b> मुख्य रूप से रन बनाता है।</div><div><b>Bowler:</b> गेंदबाज़ी करके बल्लेबाज़ को आउट करने और रन रोकने की कोशिश करता है।</div><div><b>All-Rounder:</b> बल्लेबाज़ी और गेंदबाज़ी दोनों करता है।</div><div><b>Wicket-Keeper:</b> विकेट के पीछे गेंद पकड़ता है और स्टंपिंग/कैच में मदद करता है।</div></div>
 <div class="sk-player-grid">
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796909912/hpl/players_image/rkbjur8wfbqsouyxttnx.jpg" alt="Upendra Kumar Mahto photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Upendra Kumar Mahto</b><span class="sk-player-tag">Captain</span><span>All-Rounder · Batting + Bowling</span><small>HPL Auction Price: ₹900</small></div>
+</article>
+<article class="sk-player-card">
+<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796881496/hpl/players_image/ltzyw0mbor6gyopcnqqx.jpg" alt="Sachin Kumar Mahto photo" loading="lazy" referrerpolicy="no-referrer">
+<div class="sk-player-info"><b>Sachin Kumar Mahto</b><span class="sk-player-tag">Vice Captain</span><span>All-Rounder · Batting + Bowling</span><small>HPL Auction Price: ₹600</small></div>
+</article>
 <article class="sk-player-card">
 <img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796997741/hpl/players_image/mcofyii1kbh44btvsuwu.jpg" alt="Aman Ansari photo" loading="lazy" referrerpolicy="no-referrer">
 <div class="sk-player-info"><b>Aman Ansari</b><span>Batsman · Batting</span><small>HPL Auction Price: ₹125</small></div>
@@ -268,10 +277,6 @@ body.player-list-only .wrap>*:not(#playersPanel){display:none!important}body.pla
 <div class="sk-player-info"><b>Sachin Kumar</b><span>Batsman · Batting</span><small>HPL Auction Price: ₹200</small></div>
 </article>
 <article class="sk-player-card">
-<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796881496/hpl/players_image/ltzyw0mbor6gyopcnqqx.jpg" alt="Sachin Kumar Mahto photo" loading="lazy" referrerpolicy="no-referrer">
-<div class="sk-player-info"><b>Sachin Kumar Mahto</b><span class="sk-player-tag">Vice Captain</span><span>All-Rounder · Batting + Bowling</span><small>HPL Auction Price: ₹600</small></div>
-</article>
-<article class="sk-player-card">
 <img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1797167218/hpl/players_image/z7qarfavaf00jano9ybw.webp" alt="Sanjay Kumar photo" loading="lazy" referrerpolicy="no-referrer">
 <div class="sk-player-info"><b>Sanjay Kumar</b><span>All-Rounder · Batting + Bowling</span><small>HPL Auction Price: ₹175</small></div>
 </article>
@@ -283,11 +288,7 @@ body.player-list-only .wrap>*:not(#playersPanel){display:none!important}body.pla
 <img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796972360/hpl/players_image/nkyvfuaiypddligxvqne.jpg" alt="TEKLAL Kumar Mahto photo" loading="lazy" referrerpolicy="no-referrer">
 <div class="sk-player-info"><b>TEKLAL Kumar Mahto</b><span>All-Rounder · Batting + Bowling</span><small>HPL Auction Price: ₹250</small></div>
 </article>
-<article class="sk-player-card">
-<img src="https://res.cloudinary.com/dutwp28pe/image/upload/v1796909912/hpl/players_image/rkbjur8wfbqsouyxttnx.jpg" alt="Upendra Kumar Mahto photo" loading="lazy" referrerpolicy="no-referrer">
-<div class="sk-player-info"><b>Upendra Kumar Mahto</b><span class="sk-player-tag">Captain</span><span>All-Rounder · Batting + Bowling</span><small>HPL Auction Price: ₹900</small></div>
-</article>
-</div></section>
+</div></div></section>
 <section id="squadsPanel" class="match-tab-panel"><h3>Playing XI</h3><div class="info-grid"><div><h4>Star King</h4><div id="squadA" class="empty">Playing XI will appear when confirmed.</div></div><div><h4>Champion Challengers</h4><div id="squadB" class="empty">Playing XI will appear when confirmed.</div></div></div></section>
 <section id="oversPanel" class="match-tab-panel"><h3>Over-by-over Summary</h3><div id="overSummary" class="empty">Over summaries will appear as scoring updates are recorded.</div></section>
 <section id="graphsPanel" class="match-tab-panel"><h3>Match Graphs</h3><h4>Winning Percentage</h4><div id="winProbText" class="muted">Will appear when verified probability data is available.</div><div class="probability-track" style="height:12px;background:#e5eaec;border-radius:8px;overflow:hidden;margin:10px 0 18px"><div id="winProbBar" style="height:100%;width:0;background:#078b72"></div></div><h4>Run Progression</h4><canvas id="runsGraph" class="match-graph" width="900" height="190"></canvas><p class="muted">Graphs use recorded match data only.</p></section>
