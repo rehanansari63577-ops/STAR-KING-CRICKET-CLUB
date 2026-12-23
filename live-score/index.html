@@ -206,6 +206,36 @@ body.player-list-only .wrap>*:not(#playersPanel){display:none!important}body.pla
 @media(max-width:760px){.hpl-fixture-grid{grid-template-columns:1fr}.hpl-live-fixtures{padding:15px}.hpl-team-choice{min-height:118px}.hpl-team-logo{width:92px;height:66px}}
 @media(max-width:390px){.hpl-fixture-meta{align-items:flex-start;flex-direction:column}.hpl-fixture-meta b{text-align:left}.hpl-fixture-versus{gap:6px}.hpl-team-logo{height:58px}.hpl-team-choice strong{font-size:10px}}
 
+
+/* Compact Google-style fixture cards, based on the user's reference screenshot */
+.hpl-live-fixtures{margin:18px 0 22px;padding:20px;border:1px solid #dce7e2;border-radius:14px;background:#fff;box-shadow:0 3px 14px #17352d08}
+.hpl-fixtures-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.hpl-fixtures-head h2{margin:4px 0;color:#193631;font-size:clamp(19px,2.5vw,25px)}
+.hpl-fixtures-head p{margin:0;color:#687b7c;font-size:12px}
+.hpl-fixtures-pill{padding:7px 10px;border-radius:30px;background:#e8f8f0;color:#087b65;font-size:10px;font-weight:950;white-space:nowrap}
+.hpl-fixture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid #d9e0e1;border-radius:7px;overflow:hidden;background:#d9e0e1}
+.hpl-fixture-card{min-width:0;padding:13px 14px 11px;background:#fff;border:0;border-radius:0;box-shadow:none}
+.hpl-fixture-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#68777d;font-size:10px;font-weight:750}
+.hpl-fixture-meta span{min-width:0;overflow-wrap:anywhere}
+.hpl-fixture-meta b{color:#273d3b;font-size:10px;text-align:right;white-space:nowrap}
+.hpl-fixture-versus{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.hpl-team-choice{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-width:0;min-height:38px;padding:4px 2px;border:0;border-radius:4px;background:#fff;color:#263d39;cursor:pointer;text-align:left}
+.hpl-team-choice:hover,.hpl-team-choice:focus-visible{background:#f3f8f5;outline:1px solid #b8dfcf}
+.hpl-team-choice strong{min-width:0;font-size:12px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+.hpl-team-logo{display:block;width:38px;height:34px;flex:none;border:0;border-radius:4px;background-color:#fff;background-image:var(--hpl-teams-sprite);background-size:300% 200%;background-repeat:no-repeat}
+.hpl-vs{padding-left:48px;color:#087b65;font-size:9px;font-weight:950;line-height:1.1}
+.hpl-fixture-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #e7ecec}
+.hpl-fixture-footer span{color:#536368;font-size:11px}
+.hpl-fixture-footer a{color:#087b65;font-size:10px;font-weight:850;text-decoration:none}
+.hpl-team-detail{margin-top:14px;padding:16px;border:1px solid #b9dfd0;border-radius:10px;background:#f7fcf9}
+.hpl-team-detail h3{margin:0 0 8px;color:#174c3e;font-size:16px}
+.hpl-team-detail p{margin:6px 0;color:#526762;font-size:12px;line-height:1.55}
+.hpl-team-detail .sk-player-grid{margin-top:12px}
+.hpl-team-detail .team-owner-line{font-weight:800;color:#203b38}
+.team-logo-sprite{display:block;padding:0!important;width:48px!important;height:36px!important;flex:none;border-radius:5px!important;background-image:var(--hpl-teams-sprite)!important;background-size:300% 200%!important;background-repeat:no-repeat!important}
+@media(max-width:680px){.hpl-fixture-grid{grid-template-columns:1fr}.hpl-live-fixtures{padding:14px}.hpl-fixture-card{padding:12px}.hpl-fixtures-head{align-items:flex-start}}
+@media(min-width:900px){.hpl-fixture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head><body><main class="wrap">
 <header class="head"><div class="brand-wrap"><img class="brand-mark" src="https://res.cloudinary.com/dutwp28pe/image/upload/v1766070524/star_kings_k8uhrq.png" alt="Star King Cricket Club logo"><div class="brand">STAR KING<small>CRICKET CLUB · HURLUNG</small></div></div><div class="live"><span class="dot"></span>LIVE SCORE</div></header>
 <section class="management" aria-label="Club management">
@@ -213,29 +243,55 @@ body.player-list-only .wrap>*:not(#playersPanel){display:none!important}body.pla
 <div class="management-item"><span class="management-label">Co-owner &amp; Management</span><span class="management-name">Sagir Ansari</span></div>
 <div class="management-item"><span class="management-label">Captain</span><span class="management-name">Upendra</span></div>
 </section>
+
 <section class="hpl-live-fixtures" id="hplStarKingFixtures" aria-label="HPL Season 4 Star King fixtures">
- <div class="hpl-fixtures-head"><div><div class="eyebrow">HURLUNG PREMIER LEAGUE · SEASON 4</div><h2>STAR KING MATCH SCHEDULE</h2><p>Only the five fixtures involving Star Kings are shown here.</p></div><span class="hpl-fixtures-pill">5 MATCHES</span></div>
+ <div class="hpl-fixtures-head"><div><div class="eyebrow">HURLUNG PREMIER LEAGUE · SEASON 4</div><h2>STAR KING MATCH SCHEDULE</h2><p>Only Star Kings' five tournament matches are listed below.</p></div><span class="hpl-fixtures-pill">5 MATCHES</span></div>
  <div class="hpl-fixture-grid">
-  <article class="hpl-fixture-card"><div class="hpl-fixture-meta"><span>DAY 1 · MATCH 1</span><b>28 DEC 2026 · 09:00 AM</b></div><div class="hpl-fixture-versus">
-   <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong><small>VIEW TEAM LIST</small></button><span class="hpl-vs">VS</span>
-   <button class="hpl-team-choice" type="button" data-team="champions"><span class="hpl-team-logo" style="background-position:0% 0%"></span><strong>CHAMPIONS CHALLENGERS-XI</strong><small>VIEW TEAM LIST</small></button>
-  </div><div class="hpl-fixture-footer"><span>UPCOMING</span><a href="#matchTitle">OPEN MATCH CENTRE ↓</a></div></article>
-  <article class="hpl-fixture-card"><div class="hpl-fixture-meta"><span>DAY 1 · MATCH 6</span><b>28 DEC 2026 · 02:00 PM</b></div><div class="hpl-fixture-versus">
-   <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong><small>VIEW TEAM LIST</small></button><span class="hpl-vs">VS</span>
-   <button class="hpl-team-choice" type="button" data-team="rarh"><span class="hpl-team-logo" style="background-position:100% 100%"></span><strong>THE RARH SUNRISERS</strong><small>VIEW TEAM LIST</small></button>
-  </div><div class="hpl-fixture-footer"><span>UPCOMING</span><a href="#matchTitle">OPEN MATCH CENTRE ↓</a></div></article>
-  <article class="hpl-fixture-card"><div class="hpl-fixture-meta"><span>DAY 2 · MATCH 9</span><b>09:00 AM</b></div><div class="hpl-fixture-versus">
-   <button class="hpl-team-choice" type="button" data-team="kasiyadih"><span class="hpl-team-logo" style="background-position:100% 0%"></span><strong>KASIYADIH STRONG PANTHERS</strong><small>VIEW TEAM LIST</small></button><span class="hpl-vs">VS</span>
-   <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong><small>VIEW TEAM LIST</small></button>
-  </div><div class="hpl-fixture-footer"><span>UPCOMING</span><a href="#matchTitle">OPEN MATCH CENTRE ↓</a></div></article>
-  <article class="hpl-fixture-card"><div class="hpl-fixture-meta"><span>DAY 2 · MATCH 11</span><b>11:00 AM</b></div><div class="hpl-fixture-versus">
-   <button class="hpl-team-choice" type="button" data-team="java"><span class="hpl-team-logo" style="background-position:0% 100%"></span><strong>JAVA CAPITALS</strong><small>VIEW TEAM LIST</small></button><span class="hpl-vs">VS</span>
-   <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong><small>VIEW TEAM LIST</small></button>
-  </div><div class="hpl-fixture-footer"><span>UPCOMING</span><a href="#matchTitle">OPEN MATCH CENTRE ↓</a></div></article>
-  <article class="hpl-fixture-card"><div class="hpl-fixture-meta"><span>DAY 2 · MATCH 13</span><b>01:00 PM</b></div><div class="hpl-fixture-versus">
-   <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong><small>VIEW TEAM LIST</small></button><span class="hpl-vs">VS</span>
-   <button class="hpl-team-choice" type="button" data-team="tigers"><span class="hpl-team-logo" style="background-position:50% 100%"></span><strong>TIRHOTIYA TIGER-XI</strong><small>VIEW TEAM LIST</small></button>
-  </div><div class="hpl-fixture-footer"><span>UPCOMING</span><a href="#matchTitle">OPEN MATCH CENTRE ↓</a></div></article>
+  <article class="hpl-fixture-card">
+   <div class="hpl-fixture-meta"><span>HPL SEASON 4 · MATCH 1</span><b>DAY 1 · 28 DEC 2026</b></div>
+   <div class="hpl-fixture-versus">
+    <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong></button>
+    <span class="hpl-vs">VS</span>
+    <button class="hpl-team-choice" type="button" data-team="champions"><span class="hpl-team-logo" style="background-position:0% 0%"></span><strong>CHAMPIONS CHALLENGERS-XI</strong></button>
+   </div>
+   <div class="hpl-fixture-footer"><span>Starts at 09:00 AM</span><a href="#matchTitle">MATCH CENTRE ↓</a></div>
+  </article>
+  <article class="hpl-fixture-card">
+   <div class="hpl-fixture-meta"><span>HPL SEASON 4 · MATCH 6</span><b>DAY 1 · 28 DEC 2026</b></div>
+   <div class="hpl-fixture-versus">
+    <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong></button>
+    <span class="hpl-vs">VS</span>
+    <button class="hpl-team-choice" type="button" data-team="rarh"><span class="hpl-team-logo" style="background-position:100% 100%"></span><strong>THE RARH SUNRISERS</strong></button>
+   </div>
+   <div class="hpl-fixture-footer"><span>Starts at 02:00 PM</span><a href="#matchTitle">MATCH CENTRE ↓</a></div>
+  </article>
+  <article class="hpl-fixture-card">
+   <div class="hpl-fixture-meta"><span>HPL SEASON 4 · MATCH 9</span><b>DAY 2</b></div>
+   <div class="hpl-fixture-versus">
+    <button class="hpl-team-choice" type="button" data-team="kasiyadih"><span class="hpl-team-logo" style="background-position:100% 0%"></span><strong>KASIYADIH STRONG PANTHERS</strong></button>
+    <span class="hpl-vs">VS</span>
+    <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong></button>
+   </div>
+   <div class="hpl-fixture-footer"><span>Starts at 09:00 AM</span><a href="#matchTitle">MATCH CENTRE ↓</a></div>
+  </article>
+  <article class="hpl-fixture-card">
+   <div class="hpl-fixture-meta"><span>HPL SEASON 4 · MATCH 11</span><b>DAY 2</b></div>
+   <div class="hpl-fixture-versus">
+    <button class="hpl-team-choice" type="button" data-team="java"><span class="hpl-team-logo" style="background-position:0% 100%"></span><strong>JAVA CAPITALS</strong></button>
+    <span class="hpl-vs">VS</span>
+    <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong></button>
+   </div>
+   <div class="hpl-fixture-footer"><span>Starts at 11:00 AM</span><a href="#matchTitle">MATCH CENTRE ↓</a></div>
+  </article>
+  <article class="hpl-fixture-card">
+   <div class="hpl-fixture-meta"><span>HPL SEASON 4 · MATCH 13</span><b>DAY 2</b></div>
+   <div class="hpl-fixture-versus">
+    <button class="hpl-team-choice" type="button" data-team="starKing"><span class="hpl-team-logo" style="background-position:50% 0%"></span><strong>STAR KINGS</strong></button>
+    <span class="hpl-vs">VS</span>
+    <button class="hpl-team-choice" type="button" data-team="tigers"><span class="hpl-team-logo" style="background-position:50% 100%"></span><strong>TIRHOTIYA TIGER-XI</strong></button>
+   </div>
+   <div class="hpl-fixture-footer"><span>Starts at 01:00 PM</span><a href="#matchTitle">MATCH CENTRE ↓</a></div>
+  </article>
  </div>
  <div class="hpl-team-detail" id="hplTeamListDetail" hidden aria-live="polite"></div>
 </section>
